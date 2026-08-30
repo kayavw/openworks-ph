@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use or adapt OpenWorks PH, please cite the project and its original creator."
+title: "OpenWorks PH"
+type: software
+authors:
+  - family-names: "Vitug"
+    given-names: "Kay"
+year: 2026
+version: "1.0.0"
+abstract: "An open civic-tech methodology and reference implementation for reconstructing the permanent public history of infrastructure assets."
+license: MIT

@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenWorks PH — Public infrastructure, permanently documented.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F8F6; --surface:#FFFFFF; --surface-sunk:#EEF1F1;
+  --ink:#172638; --ink-soft:#68757F; --ink-faint:#8B96A0;
+  --line:#D9DEE2; --line-strong:#C3CBD1;
+  --accent:#365A73; --accent-dark:#21374A; --accent-tint:#E8EDF0;
+  --verified:#376B68; --verified-tint:#E7EFEE;
+  --needed:#9A7837; --needed-tint:#F3EDE1;
+  --official:#3E5670; --official-tint:#E9EDF1;
+  --discrepancy:#A6403D; --discrepancy-tint:#F5E9E8;
+  --community:#5F5A8A; --community-tint:#ECEBF3;
+  --indep:#2F6E72; --indep-tint:#E6EEEE;
+  --planned:#5E5B52; --planned-tint:#EAE9E5;
+  --disaster:#4A5568; --disaster-tint:#EAEDF0;
+  --radius-s:4px; --radius-m:8px;
+  --serif:"Source Serif 4", Georgia, serif; --sans:"Inter", -apple-system, BlinkMacSystemFont, sans-serif; --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+  --shadow-card:0 1px 2px rgba(23,38,56,0.05), 0 4px 16px rgba(23,38,56,0.05);
+  --shadow-modal:0 12px 48px rgba(15,24,34,0.28);
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; overflow-x:hidden; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; max-width:100vw; }
+img{ max-width:100%; display:block; } a{ color:inherit; } button{ font-family:inherit; cursor:pointer; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+@media (prefers-reduced-motion: reduce){ *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; } }
+.eyebrow{ font-family:var(--mono); font-size:11px; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink-soft); }
+section[id]{ scroll-margin-top:92px; }
+.wrap{ max-width:1240px; margin:0 auto; padding:0 28px; }
+h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; margin:0; color:var(--ink); }
+p{ margin:0; }
+
+.pill{ display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; letter-spacing:0.03em; padding:4px 10px; border-radius:100px; border:1px solid transparent; white-space:nowrap; }
+.pill-dot{ width:6px; height:6px; border-radius:50%; flex:none; }
+.pill-official{ background:var(--official-tint); color:var(--official); border-color:rgba(78,110,163,0.25);} .pill-official .pill-dot{ background:var(--official); }
+.pill-verified{ background:var(--verified-tint); color:var(--verified); border-color:rgba(47,122,80,0.25);} .pill-verified .pill-dot{ background:var(--verified); }
+.pill-needed{ background:var(--needed-tint); color:var(--needed); border-color:rgba(176,121,31,0.28);} .pill-needed .pill-dot{ background:var(--needed); }
+.pill-discrepancy{ background:var(--discrepancy-tint); color:var(--discrepancy); border-color:rgba(174,59,59,0.28);} .pill-discrepancy .pill-dot{ background:var(--discrepancy); }
+.pill-community{ background:var(--community-tint); color:var(--community); border-color:rgba(122,95,176,0.28);} .pill-community .pill-dot{ background:var(--community); }
+.pill-review{ background:var(--indep-tint); color:var(--indep); border-color:rgba(44,126,122,0.28);} .pill-review .pill-dot{ background:var(--indep); }
+.pill-planned{ background:var(--planned-tint); color:var(--planned); border-color:rgba(107,100,86,0.28);} .pill-planned .pill-dot{ background:var(--planned); }
+.pill-ops{ background:var(--indep-tint); color:var(--indep); border-color:rgba(44,126,122,0.28);} .pill-ops .pill-dot{ background:var(--indep); }
+.pill-disaster{ background:var(--disaster-tint); color:var(--disaster); border-color:rgba(74,85,104,0.25);} .pill-disaster .pill-dot{ background:var(--disaster); }
+.pill-neutral{ background:var(--surface-sunk); color:var(--ink-soft); border-color:var(--line-strong); }
+.tag{ display:inline-flex; align-items:center; gap:5px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.04em; text-transform:uppercase; padding:3px 8px; border-radius:3px; }
+.tag-official{ background:var(--official-tint); color:var(--official); }
+.tag-community{ background:var(--community-tint); color:var(--community); }
+.tag-verified{ background:var(--verified-tint); color:var(--verified); }
+.tag-analysis{ background:#E9EAEA; color:#5B6469; }
+.tag-indep{ background:var(--indep-tint); color:var(--indep); }
+
+header.site{ position:sticky; top:0; z-index:40; background:rgba(247,248,246,0.94); backdrop-filter:saturate(140%) blur(8px); border-bottom:1px solid var(--line); }
+.header-inner{ max-width:1240px; margin:0 auto; padding:0 28px; min-height:76px; display:flex; align-items:center; gap:20px; }
+.brand{ display:flex; align-items:baseline; gap:10px; flex:0 0 auto; white-space:nowrap; overflow:hidden; max-width:100%; }
+.brand-mark{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.brand-name{ font-family:var(--serif); font-weight:700; font-size:19px; letter-spacing:0.01em; color:var(--ink); white-space:nowrap; flex:0 0 auto; }
+.brand-tag{ font-size:11.5px; color:var(--ink-soft); display:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } @media(min-width:1480px){ .brand-tag{ display:inline; } }
+nav.primary{ display:none; gap:22px; font-size:12.5px; flex:1; justify-content:center; min-width:0; }
+@media(min-width:1024px){ nav.primary{ display:flex; } }
+nav.primary a{ text-decoration:none; color:var(--ink-soft); padding:8px 0; border-bottom:2px solid transparent; white-space:nowrap; cursor:pointer; font-weight:500; }
+nav.primary a:hover{ color:var(--ink); border-color:var(--line-strong); }
+nav.primary a.navactive{ color:var(--ink); border-color:var(--accent); font-weight:700; }
+.header-right{ display:flex; align-items:center; gap:12px; flex:0 0 auto; }
+.search-box{ display:none; align-items:center; gap:6px; background:var(--surface); border:1px solid var(--line-strong); border-radius:100px; padding:8px 14px; font-size:13px; width:150px; flex:none; }
+.search-box input{ border:none; outline:none; background:transparent; width:100%; font-family:inherit; font-size:13px; color:var(--ink); }
+@media(min-width:1024px){ .search-box{ display:flex; } }
+@media(min-width:1280px){ .search-box{ width:220px; } }
+.btn{ -webkit-appearance:none; appearance:none; font-family:var(--sans); font-weight:600; font-size:13px; border-radius:6px; border:1px solid transparent; padding:9px 16px; display:inline-flex; align-items:center; gap:7px; text-decoration:none; white-space:nowrap; height:38px; box-sizing:border-box; }
+.btn-primary{ background:var(--accent); color:#fff; } .btn-primary:hover{ background:var(--accent-dark); }
+.btn-outline{ background:transparent; border-color:var(--line-strong); color:var(--ink); } .btn-outline:hover{ border-color:var(--accent); color:var(--accent); }
+.btn-outline.active{ background:var(--accent-tint); border-color:var(--accent); color:var(--accent-dark); }
+.btn-ghost{ background:transparent; color:var(--ink-soft); border-color:transparent; padding:9px 10px; }
+.btn-sm{ padding:6px 12px; font-size:12.5px; height:32px; }
+.btn-group{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+@media(max-width:480px){ .btn-group{ flex-direction:column; align-items:stretch; } .btn-group .btn{ justify-content:center; } }
+.menu-toggle{ display:inline-flex; } @media(min-width:1024px){ .menu-toggle{ display:none; } }
+.mobile-nav{ display:none; flex-direction:column; gap:2px; padding:8px 28px 16px; border-top:1px solid var(--line); background:var(--bg); }
+.mobile-nav.open{ display:flex; }
+.mobile-nav a{ text-decoration:none; color:var(--ink-soft); padding:10px 0; font-size:14px; border-bottom:1px solid var(--line); cursor:pointer; }
+
+.hero{ padding:56px 0 40px; border-bottom:1px solid var(--line); }
+.hero h1{ font-size:clamp(28px,4.4vw,46px); line-height:1.1; max-width:22ch; letter-spacing:-0.01em; }
+.hero-sub{ margin-top:16px; max-width:66ch; font-size:16px; color:var(--ink-soft); }
+.hero-actions{ margin-top:24px; display:flex; gap:12px; flex-wrap:wrap; }
+@media(max-width:640px){ .hero-actions{ flex-direction:column; } .hero-actions .btn{ width:100%; justify-content:center; } }
+.trust-strip{ margin-top:30px; padding-top:18px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 24px; font-family:var(--mono); font-size:11px; color:var(--ink-soft); }
+.trust-strip span{ display:flex; align-items:center; gap:8px; } .trust-strip span::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+
+.lifecycle{ margin-top:32px; display:flex; align-items:stretch; gap:0; overflow-x:auto; padding-bottom:6px; }
+.lc-stage{ flex:1; min-width:96px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; padding:0 3px; }
+.lc-node{ width:30px; height:30px; border-radius:50%; background:var(--surface); border:2px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:10.5px; font-weight:600; color:var(--ink-faint); flex:none; z-index:1; }
+.lc-label{ margin-top:9px; font-family:var(--mono); font-size:9.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); line-height:1.3; }
+.lc-connector{ position:absolute; top:15px; left:calc(-50% + 15px); right:calc(50% + 15px); height:2px; background:var(--line-strong); z-index:0; }
+.lc-stage:first-child .lc-connector{ display:none; }
+.lc-missing .lc-node{ opacity:0.35; border-style:dashed; }
+.lc-missing .lc-label{ opacity:0.5; }
+@media(max-width:760px){ .lifecycle{ flex-wrap:wrap; row-gap:18px; } .lc-stage{ min-width:30%; } }
+
+section.block{ padding:52px 0; } section.block-compact{ padding:36px 0; }
+.section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:26px; flex-wrap:wrap; }
+.section-head h2{ font-size:clamp(21px,2.8vw,27px); } .section-head.small h2{ font-size:17px; }
+.section-head p{ color:var(--ink-soft); font-size:13.5px; max-width:52ch; margin-top:6px; }
+.mock-note{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); display:inline-flex; align-items:center; gap:6px; margin-top:6px; }
+.mock-note::before{ content:"◆"; font-size:8px; color:var(--needed); }
+
+/* epistemic legend */
+.epi-legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; font-family:var(--mono); font-size:10.5px; color:var(--ink-soft); }
+.epi-legend span{ display:flex; align-items:center; gap:6px; }
+.epi-sw{ width:10px; height:10px; border-radius:2px; display:inline-block; }
+
+/* Flagship record shell (used by both OWPH-0001 and OWPH-0002) */
+.record0001{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:clamp(24px,4vw,44px); box-shadow:var(--shadow-card); }
+.r1-disclaimer{ background:var(--surface-sunk); border:1px solid var(--line-strong); border-radius:8px; padding:12px 16px; font-size:12px; color:var(--ink-soft); margin-bottom:20px; }
+.r1-disclaimer b{ color:var(--ink); }
+.r1-head{ display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:flex-start; }
+@media(max-width:640px){ .r1-head{ justify-content:center; text-align:center; } }
+.r1-head h2{ font-size:clamp(24px,3.4vw,32px); margin-top:8px; }
+.r1-head .loc{ font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); margin-top:6px; }
+.r1-count{ background:var(--accent-dark); color:#fff; border-radius:10px; padding:16px 20px; text-align:center; min-width:180px; }
+@media(max-width:640px){ .r1-count{ width:100%; margin:0 auto; } }
+.count-info{ display:block; margin:8px auto 0; background:none; border:none; color:#B9C8D6; font-family:var(--mono); font-size:10px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+.count-breakdown{ display:none; margin-top:14px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:16px 20px; }
+.count-breakdown.show{ display:block; }
+.count-breakdown .row{ display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--line); font-size:13px; }
+.count-breakdown .row.total{ font-weight:700; border-bottom:none; padding-top:10px; }
+.count-breakdown .row.related{ margin-top:10px; padding-top:10px; border-top:1px solid var(--line); border-bottom:none; color:var(--ink-soft); font-family:var(--mono); font-size:11.5px; }
+.count-breakdown p{ font-size:12px; color:var(--ink-soft); margin-top:10px; }
+.r1-count .n{ font-family:var(--serif); font-size:28px; font-weight:700; }
+.r1-count .l{ font-size:11px; color:#C7D3DE; margin-top:2px; }
+.r1-explain{ margin-top:18px; font-size:13.5px; color:var(--ink-soft); max-width:74ch; }
+.r1-subnav{ display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; padding-top:20px; border-top:1px solid var(--line); }
+.r1-subnav a{ font-family:var(--mono); font-size:11px; text-decoration:none; color:var(--ink-soft); background:var(--surface-sunk); padding:6px 12px; border-radius:100px; cursor:pointer; }
+.r1-subnav a:hover{ color:var(--accent); }
+.r1-section{ margin-top:44px; } .r1-section h3{ font-size:19px; } .r1-section .sub{ font-size:13px; color:var(--ink-soft); margin-top:6px; max-width:70ch; }
+
+/* why here */
+.whyhere{ margin-top:20px; background:var(--surface-sunk); border:1px solid var(--line); border-radius:var(--radius-m); padding:22px 24px; }
+.whyhere h4{ font-size:14.5px; } .whyhere p{ font-size:13.5px; color:var(--ink-soft); margin-top:10px; max-width:68ch; }
+.whyhere p + p{ margin-top:8px; }
+.whyhere .q{ font-family:var(--serif); font-size:15px; color:var(--ink); margin-top:10px; }
+
+/* hierarchy stack */
+.hierarchy{ display:flex; flex-direction:column; align-items:center; gap:0; margin-top:20px; }
+.hbox{ background:var(--surface); border:1px solid var(--line-strong); border-radius:8px; padding:12px 22px; text-align:center; font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); width:100%; max-width:420px; }
+.hbox.root{ background:var(--accent-dark); color:#fff; border:none; font-family:var(--serif); font-size:16px; text-transform:none; letter-spacing:0; font-weight:600; }
+.harrow{ font-family:var(--mono); color:var(--ink-faint); font-size:15px; margin:4px 0; }
+
+/* main lifecycle timeline (big) */
+.mainline{ margin-top:26px; display:flex; flex-direction:column; align-items:center; gap:0; }
+.ml-node{ width:100%; max-width:480px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 22px; text-align:center; box-shadow:var(--shadow-card); }
+.ml-node .y{ font-family:var(--serif); font-size:20px; font-weight:700; color:var(--accent-dark); }
+.ml-node .t{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; }
+.ml-node.question{ background:var(--accent-dark); border:none; }
+.ml-node.question .y{ color:#fff; font-size:26px; }
+.ml-node.question .t{ color:#DCE4EB; }
+.ml-arrow{ font-family:var(--mono); color:var(--ink-faint); font-size:18px; margin:8px 0; }
+
+/* asset timeline (shared) */
+.atimeline{ position:relative; margin-top:26px; padding-left:96px; }
+.atimeline::before{ content:""; position:absolute; left:66px; top:6px; bottom:6px; width:2px; background:var(--line-strong); }
+.atl-item{ position:relative; margin-bottom:26px; }
+.atl-year{ position:absolute; left:-96px; top:2px; width:78px; text-align:right; font-family:var(--mono); font-size:12px; color:var(--ink-soft); font-weight:600; }
+.atl-dot{ position:absolute; left:-32px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--accent); }
+.atl-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:18px 20px; box-shadow:var(--shadow-card); }
+.atl-card.highlight{ box-shadow:0 0 0 1.5px var(--needed) inset; }
+.atl-card h4{ font-size:15px; } .atl-card .cid{ font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin-top:3px; }
+.atl-pillrow{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.atl-fields{ display:grid; grid-template-columns:repeat(2,1fr); gap:6px 16px; margin-top:12px; font-size:12.5px; }
+@media(min-width:640px){ .atl-fields{ grid-template-columns:repeat(3,1fr); } }
+.atl-fields div span.k{ display:block; font-family:var(--mono); font-size:9.5px; text-transform:uppercase; color:var(--ink-faint); }
+.atl-fields div span.v{ font-weight:600; margin-top:2px; display:block; }
+.atl-relationship{ margin-top:12px; font-size:12.5px; color:var(--ink-soft); background:var(--surface-sunk); padding:9px 12px; border-radius:6px; border-left:3px solid var(--line-strong); }
+.atl-detail{ margin-top:12px; }
+.atl-detail summary{ font-family:var(--mono); font-size:11px; color:var(--accent); cursor:pointer; text-transform:uppercase; letter-spacing:0.04em; }
+.atl-detail .kd-grid{ display:grid; gap:14px; grid-template-columns:1fr; margin-top:10px; } @media(min-width:600px){ .atl-detail .kd-grid{ grid-template-columns:1fr 1fr; } }
+.atl-detail .kd-box{ background:var(--surface-sunk); border-radius:6px; padding:10px 12px; font-size:12px; color:var(--ink-soft); }
+.atl-detail .kd-box h6{ font-family:var(--sans); font-size:10.5px; text-transform:uppercase; color:var(--ink); font-weight:700; margin:0 0 6px; }
+.atl-detail .kd-box ul{ margin:0; padding-left:16px; }
+.atl-caution ul{ margin:8px 0 0; padding-left:18px; font-size:12px; color:var(--ink-soft); }
+@media(max-width:640px){ .atimeline{ padding-left:0; } .atimeline::before{ display:none; } .atl-year{ position:static; text-align:left; margin-bottom:6px; display:block; } .atl-dot{ display:none; } }
+
+.chainage-panel{ margin:8px 0 30px; background:var(--needed-tint); border:1px solid rgba(176,121,31,0.3); border-radius:var(--radius-m); padding:22px; }
+.chainage-panel.calm{ background:var(--surface-sunk); border-color:var(--line-strong); }
+.chainage-panel h5{ font-family:var(--sans); font-size:12.5px; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:var(--needed); }
+.chainage-panel.calm h5{ color:var(--ink-soft); }
+.cbar-row{ display:flex; align-items:center; gap:10px; margin-top:12px; font-family:var(--mono); font-size:11px; color:var(--ink-soft); }
+.cbar-label{ width:120px; flex:none; }
+.cbar-track{ flex:1; background:rgba(255,255,255,0.65); border-radius:4px; height:14px; position:relative; overflow:hidden; }
+.cbar-fill{ position:absolute; top:0; bottom:0; border-radius:4px; }
+.chainage-callout{ margin-top:14px; font-family:var(--serif); font-size:14.5px; color:var(--ink); }
+.establish-grid{ display:grid; gap:14px; grid-template-columns:1fr; margin-top:16px; } @media(min-width:700px){ .establish-grid{ grid-template-columns:1fr 1fr; } }
+.establish-box{ background:var(--surface); border-radius:8px; padding:14px 16px; font-size:12.5px; color:var(--ink-soft); }
+.establish-box h6{ font-family:var(--sans); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink); font-weight:700; margin:0 0 8px; }
+.establish-box ul{ margin:0; padding-left:18px; }
+.docs-needed{ margin-top:14px; font-size:12.5px; background:var(--surface); border-radius:8px; padding:12px 16px; }
+.docs-needed .k{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:var(--ink-faint); }
+.docs-needed ul{ margin:6px 0 0; padding-left:18px; color:var(--ink-soft); columns:2; }
+.question-box{ margin-top:14px; background:var(--surface); border-radius:8px; padding:12px 16px; font-family:var(--serif); font-size:14px; color:var(--ink); }
+
+/* record gap */
+.recordgap{ margin:8px 0 30px; background:var(--surface-sunk); border:1px dashed var(--line-strong); border-radius:var(--radius-m); padding:22px; text-align:center; }
+.recordgap .tagline{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-faint); }
+.recordgap h5{ font-family:var(--serif); font-size:18px; margin-top:8px; }
+.recordgap p{ font-size:13px; color:var(--ink-soft); margin-top:10px; max-width:60ch; margin-left:auto; margin-right:auto; }
+
+/* central unresolved question */
+.bigquestion{ margin:8px 0 30px; background:var(--accent-dark); border-radius:var(--radius-m); padding:34px clamp(20px,4vw,40px); text-align:center; color:#fff; }
+.bigquestion .q1{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:#B9C8D6; }
+.bigquestion h3{ color:#fff; font-size:clamp(20px,3vw,26px); margin-top:10px; }
+.bigquestion .ans{ font-family:var(--serif); font-size:clamp(26px,4vw,36px); font-weight:700; color:#fff; margin-top:16px; }
+.bigquestion p{ color:#D6DEE6; font-size:13.5px; margin-top:16px; max-width:66ch; margin-left:auto; margin-right:auto; }
+.bigquestion ul{ text-align:left; max-width:520px; margin:14px auto 0; color:#D6DEE6; font-size:13px; padding-left:20px; }
+.bigquestion .badge{ margin-top:18px; }
+
+.evidence-needed{ margin:8px 0 30px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:24px; }
+.evidence-needed h5{ font-size:15px; }
+.evidence-needed p{ font-size:13px; color:var(--ink-soft); margin-top:10px; max-width:66ch; }
+.evidence-needed .priority{ margin-top:12px; background:var(--needed-tint); border-radius:6px; padding:12px 14px; font-size:12.5px; color:var(--ink); }
+.evidence-needed .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+
+/* what we know / interpretation */
+.knowpanel{ background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--radius-m); padding:20px 22px; margin-top:22px; }
+.knowpanel h4{ font-family:var(--sans); font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); font-weight:700; }
+.knowpanel .rows{ margin-top:10px; display:grid; gap:2px; }
+.know-row{ display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:6px 0; border-bottom:1px dashed var(--line); }
+.know-row span.k{ color:var(--ink-soft); } .know-row span.v{ font-weight:600; text-align:right; }
+.finalsentence{ margin-top:16px; font-family:var(--serif); font-size:15px; color:var(--ink); }
+
+/* relationship graph */
+.relgraph{ position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:34px 20px 22px; overflow-x:auto; margin-top:20px; }
+.relgraph-nodes{ display:flex; gap:30px; position:relative; z-index:1; }
+.relnode{ background:var(--surface-sunk); border:1px solid var(--line-strong); border-radius:8px; padding:10px 12px; font-family:var(--mono); font-size:10px; text-align:center; width:108px; flex:none; cursor:pointer; line-height:1.4; }
+.relnode.hub{ background:var(--accent-dark); color:#fff; border:none; font-family:var(--serif); font-size:12px; }
+.relnode:hover{ border-color:var(--accent); color:var(--accent-dark); }
+.relgraph svg.rellines{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:visible; }
+.rel-legend{ display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:18px; font-family:var(--mono); font-size:10.5px; color:var(--ink-soft); }
+.rel-legend span{ display:flex; align-items:center; gap:6px; }
+.line-sample{ width:22px; height:0; border-top:2px solid var(--ink-soft); display:inline-block; }
+.line-sample.dashed{ border-top-style:dashed; }
+
+.lineage-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius-m); background:var(--surface); margin-top:18px; }
+table.lineage{ width:100%; border-collapse:collapse; font-size:12px; min-width:820px; }
+table.lineage th{ text-align:left; font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-faint); padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+table.lineage td{ padding:10px 12px; border-bottom:1px solid var(--line); color:var(--ink-soft); vertical-align:top; }
+table.lineage tr:last-child td{ border-bottom:none; }
+table.lineage td.event{ color:var(--ink); font-weight:600; max-width:220px; }
+table.lineage a{ color:var(--accent); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+
+.didwork-banner{ margin-top:16px; padding:14px 18px; border-radius:var(--radius-m); background:var(--surface-sunk); border:1px solid var(--line-strong); font-size:13.5px; color:var(--ink); }
+.outcome-layers{ display:grid; gap:10px; margin-top:16px; }
+.outcome-layer-row{ display:flex; justify-content:space-between; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:13px 16px; gap:12px; flex-wrap:wrap; }
+.outcome-layer-row .olabel{ font-size:13px; font-weight:700; min-width:170px; }
+.outcome-layer-row .onote{ font-size:12px; color:var(--ink-soft); flex:1; min-width:180px; }
+.outcome-layer-row .ostatus{ font-family:var(--mono); font-size:10.5px; padding:4px 10px; border-radius:100px; background:var(--surface-sunk); color:var(--ink-soft); white-space:nowrap; }
+.future-evidence ul{ margin:8px 0 0; padding-left:18px; font-size:12.5px; color:var(--ink-soft); columns:2; } @media(max-width:600px){ .future-evidence ul{ columns:1; } }
+
+.diff-grid{ display:grid; gap:14px; grid-template-columns:1fr; margin-top:8px; } @media(min-width:860px){ .diff-grid{ grid-template-columns:repeat(3,1fr); } }
+.diff-card{ background:var(--surface-sunk); border:1px solid var(--line); border-radius:var(--radius-m); padding:20px; }
+.diff-card.hi{ background:var(--surface); border:2px solid var(--accent); box-shadow:var(--shadow-card); }
+.diff-card h4{ font-size:14.5px; } .diff-card .q{ font-family:var(--serif); font-size:15px; color:var(--ink); margin-top:8px; }
+.diff-card p{ font-size:12.5px; color:var(--ink-soft); margin-top:8px; } .diff-card.hi p{ color:var(--ink); }
+.compare-foot{ margin-top:20px; font-size:15px; font-family:var(--serif); color:var(--ink); max-width:66ch; }
+
+.pilot{ background:var(--accent-dark); color:#EAEFEF; padding:44px 0; }
+.pilot-grid{ display:grid; gap:28px; align-items:center; } @media(min-width:860px){ .pilot-grid{ grid-template-columns:1.1fr 1fr; } }
+.pilot .eyebrow{ color:#B9C8D6; } .pilot h2{ color:#fff; font-size:clamp(24px,3.4vw,34px); margin-top:10px; }
+.pilot h2 small{ display:block; font-family:var(--sans); font-weight:500; font-size:15px; color:#C7D3DE; margin-top:6px; }
+.pilot p{ color:#D6DEE6; margin-top:14px; max-width:52ch; font-size:14.5px; }
+.pilot .btn-primary{ margin-top:18px; background:#EAEFEF; color:var(--accent-dark); } .pilot .btn-primary:hover{ background:#fff; }
+.pilot-card{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius-m); padding:22px; font-family:var(--mono); font-size:12.5px; color:#DCE4EB; }
+.pilot-card-row{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.12); } .pilot-card-row:last-child{ border-bottom:none; } .pilot-card-row b{ color:#fff; font-weight:600; }
+.pilot-card-eyebrow{ font-family:var(--mono); font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:#8FA3B8; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.12); margin-bottom:4px; }
+.pilot-card-note{ margin-top:10px; font-size:11px; color:#8FA3B8; font-style:italic; }
+
+.stats-grid{ display:grid; gap:14px; grid-template-columns:repeat(2,1fr); } @media(min-width:760px){ .stats-grid{ grid-template-columns:repeat(4,1fr); } }
+.stat-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:18px; box-shadow:var(--shadow-card); }
+.stat-card .num{ font-family:var(--serif); font-size:26px; font-weight:600; color:var(--accent-dark); } .stat-card .label{ margin-top:4px; font-size:12.5px; color:var(--ink-soft); }
+
+.explorer-index{ display:grid; gap:16px; grid-template-columns:1fr; margin-bottom:30px; } @media(min-width:700px){ .explorer-index{ grid-template-columns:1fr 1fr; } }
+.owph-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:22px; box-shadow:var(--shadow-card); }
+.owph-card .idtag{ font-family:var(--mono); font-size:11px; color:var(--accent); font-weight:700; }
+.owph-card h3{ font-size:19px; margin-top:6px; } .owph-card .loc{ font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin-top:4px; }
+.owph-card p{ font-size:12.5px; color:var(--ink-soft); margin-top:10px; }
+.owph-card footer{ margin-top:16px; display:flex; justify-content:space-between; align-items:center; }
+.other-records{ background:var(--surface-sunk); border:1px solid var(--line); border-radius:var(--radius-m); padding:20px 24px; }
+.other-record-card{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:12px; }
+.other-record-card .idtag{ font-family:var(--mono); font-size:10.5px; color:var(--accent); font-weight:700; }
+.other-record-card h3{ font-size:16px; margin-top:4px; }
+.other-record-card p{ font-size:12.5px; color:var(--ink-soft); margin-top:6px; max-width:52ch; }
+
+.filter-bar{ display:grid; gap:10px; grid-template-columns:repeat(2,1fr); margin-bottom:22px; } @media(min-width:820px){ .filter-bar{ grid-template-columns:repeat(4,1fr); } }
+.filter-bar select, .filter-bar input[type=text]{ width:100%; font-family:inherit; font-size:12.5px; padding:9px 10px; border-radius:6px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); }
+.filter-bar .search-full{ grid-column:1/-1; display:flex; gap:8px; } .filter-bar .search-full input{ flex:1; }
+.project-grid{ display:grid; gap:16px; grid-template-columns:1fr; } @media(min-width:720px){ .project-grid{ grid-template-columns:repeat(2,1fr); } } @media(min-width:1080px){ .project-grid{ grid-template-columns:repeat(3,1fr); } }
+.project-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:18px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--shadow-card); }
+.project-card h3{ font-size:16px; line-height:1.3; } .project-card .cid{ font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); }
+.project-kv{ display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; font-size:12.5px; margin-top:4px; }
+.project-kv div span.k{ display:block; color:var(--ink-faint); font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; font-family:var(--mono); }
+.project-kv div span.v{ color:var(--ink); font-weight:600; }
+.project-card .pill-row{ display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+.project-card footer{ margin-top:auto; padding-top:10px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.project-card .updated{ font-size:11px; color:var(--ink-faint); font-family:var(--mono); }
+.empty-state{ padding:40px 20px; text-align:center; color:var(--ink-faint); font-size:13.5px; border:1px dashed var(--line-strong); border-radius:var(--radius-m); }
+.explorer-note{ background:var(--surface-sunk); border:1px solid var(--line); border-radius:var(--radius-m); padding:14px 18px; font-size:12.5px; color:var(--ink-soft); margin-bottom:18px; }
+
+.map-shell{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); overflow:hidden; box-shadow:var(--shadow-card); }
+.map-toggles{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.map-canvas{ position:relative; width:100%; aspect-ratio:16/9; background:#DDE7DE; overflow:hidden; }
+.map-canvas svg.basemap{ position:absolute; inset:0; width:100%; height:100%; }
+.map-caption{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 18px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft); }
+.map-legend{ display:flex; gap:14px; flex-wrap:wrap; font-family:var(--mono); font-size:11px; }
+.map-legend span{ display:flex; align-items:center; gap:6px; } .legend-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; } .legend-sq{ width:9px; height:9px; display:inline-block; }
+.marker{ position:absolute; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.25); cursor:pointer; transition:transform 0.15s ease; }
+.marker:hover, .marker:focus-visible{ transform:rotate(-45deg) scale(1.18); z-index:5; }
+.marker.verified{ background:var(--verified); } .marker.needed{ background:var(--needed); }
+.kmarker{ position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.25); cursor:pointer; }
+.kmarker.rehabilitation{ background:var(--official); } .kmarker.maintenance{ background:var(--indep); } .kmarker.unresolved{ background:var(--needed); } .kmarker.project{ background:var(--planned); } .kmarker.disaster{ background:var(--disaster); }
+.map-zone-label{ position:absolute; font-family:var(--mono); font-size:10.5px; letter-spacing:0.04em; color:#3F4F44; text-transform:uppercase; pointer-events:none; }
+.map-popover{ position:absolute; width:250px; background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--radius-m); box-shadow:var(--shadow-modal); padding:14px; z-index:20; display:none; }
+.map-popover.show{ display:block; } .map-popover h4{ font-size:14px; } .map-popover .kv{ margin-top:10px; font-size:12px; }
+.map-popover .kv-row{ display:flex; justify-content:space-between; padding:4px 0; color:var(--ink-soft); } .map-popover .kv-row b{ color:var(--ink); font-weight:600; font-family:var(--mono); }
+.map-popover-close{ position:absolute; top:8px; right:8px; background:none; border:none; color:var(--ink-faint); font-size:16px; line-height:1; padding:4px; }
+.flood-note{ padding:14px 16px; font-size:12.5px; color:var(--ink-soft); background:var(--surface-sunk); border-top:1px solid var(--line); }
+
+.levels-grid{ display:grid; gap:14px; grid-template-columns:1fr; } @media(min-width:760px){ .levels-grid{ grid-template-columns:repeat(4,1fr); } }
+.level-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:20px; }
+.level-letter{ font-family:var(--serif); font-size:22px; font-weight:700; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.level-a .level-letter{ background:var(--official-tint); color:var(--official); } .level-b .level-letter{ background:var(--indep-tint); color:var(--indep); }
+.level-c .level-letter{ background:var(--needed-tint); color:var(--needed); } .level-d .level-letter{ background:var(--community-tint); color:var(--community); }
+.level-card h4{ font-size:14.5px; } .level-card ul{ margin:10px 0 0; padding-left:18px; font-size:12.5px; color:var(--ink-soft); } .level-card li{ margin-bottom:4px; }
+
+.datatypes-grid{ display:grid; gap:12px; grid-template-columns:1fr; margin-top:20px; } @media(min-width:760px){ .datatypes-grid{ grid-template-columns:repeat(4,1fr); } }
+.datatype-card{ padding:14px; border-radius:var(--radius-m); border:1px solid var(--line); background:var(--surface); } .datatype-card p{ font-size:12px; color:var(--ink-soft); margin-top:8px; }
+
+.corrections-box{ margin-top:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:24px; }
+.corrections-box-top{ display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center; } .corrections-box p{ font-size:13px; color:var(--ink-soft); max-width:56ch; margin-top:6px; }
+.correction-flow{ display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; font-family:var(--mono); font-size:11px; color:var(--ink-soft); align-items:center; }
+.correction-flow span.step{ background:var(--surface-sunk); padding:6px 11px; border-radius:100px; } .correction-flow span.arrow{ color:var(--ink-faint); }
+.verify-note{ margin-top:20px; background:var(--surface-sunk); border:1px solid var(--line); border-radius:var(--radius-m); padding:16px 18px; font-size:13px; color:var(--ink-soft); } .verify-note b{ color:var(--ink); }
+
+.opendata{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:26px; display:flex; flex-wrap:wrap; gap:22px; align-items:center; justify-content:space-between;}
+.opendata-meta{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); display:flex; gap:20px; flex-wrap:wrap; margin-top:10px; }
+.opendata-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+.ecosystem{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+.eco-row{ display:grid; gap:10px; width:100%; grid-template-columns:repeat(3,1fr); } @media(max-width:700px){ .eco-row{ grid-template-columns:1fr; } }
+.eco-box{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:14px 16px; text-align:center; }
+.eco-box .eco-title{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); } .eco-box .eco-items{ font-size:12.5px; margin-top:6px; color:var(--ink); }
+.eco-arrow{ font-family:var(--mono); color:var(--ink-faint); font-size:16px; margin:4px 0; }
+.eco-center{ background:var(--accent-dark); color:#fff; border:none; padding:20px; } .eco-center .eco-title{ color:#B9C8D6; } .eco-center .eco-items{ color:#fff; font-family:var(--serif); font-size:16px; font-weight:600; }
+
+.adopt-box{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:26px clamp(20px,4vw,36px); }
+.adopt-box p{ font-size:13.5px; color:var(--ink-soft); max-width:74ch; }
+.adopt-links{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.adopt-list{ margin:12px 0 0; padding-left:20px; font-size:13px; color:var(--ink-soft); max-width:60ch; }
+.adopt-list li{ margin-bottom:6px; }
+.status-box{ background:var(--surface-sunk); border:1px solid var(--line); border-radius:var(--radius-m); padding:22px 26px; }
+.status-chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.status-box p{ font-size:13px; color:var(--ink-soft); margin-top:12px; max-width:70ch; }
+.travel-flow{ display:flex; flex-direction:column; align-items:center; gap:0; }
+.travel-node{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:12px 22px; text-align:center; font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); width:100%; max-width:360px; }
+.travel-node.hi{ background:var(--accent-tint); border-color:var(--accent); color:var(--accent-dark); font-weight:600; }
+.travel-arrow{ font-family:var(--mono); color:var(--ink-faint); font-size:15px; margin:4px 0; }
+.final-message{ text-align:center; max-width:760px; margin:0 auto; }
+.final-message .line1{ font-size:14.5px; color:var(--ink-soft); }
+.final-message .line2{ font-family:var(--serif); font-size:clamp(19px,2.6vw,25px); color:var(--ink); margin-top:14px; line-height:1.4; }
+
+.success-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; justify-content:center; }
+.success-chips span{ font-size:12.5px; background:var(--surface); border:1px solid var(--line); border-radius:100px; padding:6px 13px; color:var(--ink-soft); }
+.success-close{ margin-top:22px; font-family:var(--serif); font-size:18px; max-width:44ch; color:var(--ink); text-align:center; margin-left:auto; margin-right:auto; }
+
+footer.site{ background:var(--accent-dark); color:#CBD6DF; padding:56px 0 32px; margin-top:20px; }
+.footer-grid{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px; padding-bottom:36px; } @media(max-width:760px){ .footer-grid{ flex-direction:column; } }
+.footer-nav-group{ display:flex; flex-wrap:wrap; gap:48px 64px; flex:0 1 auto; }
+.footer-brand{ padding-top:2px; flex:0 0 auto; width:280px; max-width:100%; }
+.footer-col{ display:flex; flex-direction:column; flex:0 0 auto; }
+.footer-top{ flex:0 0 auto; display:flex; align-items:center; gap:8px; background:none; border:1px solid rgba(255,255,255,0.22); border-radius:100px; padding:9px 18px; color:#DCE4EB; font-family:var(--mono); font-size:12px; cursor:pointer; transition:border-color 0.15s ease, background 0.15s ease, transform 0.15s ease; margin-top:4px; }
+.footer-top:hover{ border-color:#fff; background:rgba(255,255,255,0.06); }
+.footer-top-arrow{ transition:transform 0.15s ease; }
+.footer-top:hover .footer-top-arrow{ transform:translateY(-2px); }
+@media (prefers-reduced-motion: reduce){ .footer-top:hover .footer-top-arrow{ transform:none; } }
+@media(max-width:760px){ .footer-top{ align-self:flex-start; } }
+footer.site .brand-name{ color:#fff; font-size:20px; }
+.footer-tagline{ margin-top:12px; font-size:14px; color:#C3D0D6; max-width:34ch; line-height:1.5; }
+footer.site h5{ color:#fff; font-family:var(--sans); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; margin:0 0 16px; opacity:0.85; }
+footer.site a{ text-decoration:none; color:#B9C8D6; display:inline-block; font-size:13.5px; padding:7px 0; cursor:pointer; transition:color 0.15s ease, transform 0.15s ease; width:fit-content; }
+footer.site a:hover{ color:#fff; transform:translateX(2px); }
+footer.site a:focus-visible{ outline:2px solid #fff; outline-offset:3px; border-radius:2px; }
+footer.site a.proto-link{ color:#93A2AC; }
+footer.site a.proto-link:hover{ color:#D3DBE0; }
+.footer-attribution{ margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.12); font-family:var(--mono); font-size:11px; color:#8FA3B8; line-height:1.7; }
+.footer-disclaimer{ padding-top:26px; border-top:1px solid rgba(255,255,255,0.14); font-size:12px; color:#9FB0BE; line-height:1.65; }
+.footer-disclaimer p{ margin:0; }
+.footer-disclaimer p+p{ margin-top:14px; }
+
+.modal-overlay{ position:fixed; inset:0; background:rgba(20,26,32,0.55); display:none; align-items:flex-start; justify-content:center; padding:32px 16px; z-index:100; overflow-y:auto; }
+.modal-overlay.open{ display:flex; }
+.modal{ background:var(--bg); border-radius:12px; max-width:900px; width:100%; box-shadow:var(--shadow-modal); position:relative; margin-bottom:40px; }
+.modal-close{ position:absolute; top:16px; right:16px; background:var(--surface); border:1px solid var(--line-strong); border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--ink-soft); z-index:2; } .modal-close:hover{ color:var(--ink); }
+.modal-inner{ padding:32px clamp(20px,4vw,44px) 40px; }
+.record-head{ padding-right:40px; } .record-head .cid{ font-family:var(--mono); color:var(--ink-soft); font-size:13px; margin-top:4px; }
+.record-head h2{ font-size:clamp(20px,2.8vw,26px); margin-top:6px; } .record-head .pill-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; } .record-illustrative{ margin-top:10px; }
+
+.layer{ margin-top:38px; border-left:4px solid var(--line-strong); padding-left:22px; }
+.layer-1{ border-color:var(--official); } .layer-2{ border-color:var(--ink-faint); } .layer-3{ border-color:var(--indep); } .layer-4{ border-color:var(--needed); }
+.layer-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; } .layer-num{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); } .layer-head h3{ font-size:17px; font-weight:600; }
+.layer-sub{ font-size:12.5px; color:var(--ink-soft); margin-top:6px; max-width:64ch; } .layer-item{ margin-top:22px; }
+.layer-item h4{ font-size:12.5px; text-transform:uppercase; letter-spacing:0.05em; font-family:var(--sans); font-weight:700; color:var(--ink-soft); } .layer-item .sub{ font-size:12px; color:var(--ink-soft); margin-top:4px; max-width:64ch; }
+
+.official-grid{ display:grid; gap:14px 24px; grid-template-columns:repeat(2,1fr); margin-top:14px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:20px; } @media(min-width:600px){ .official-grid{ grid-template-columns:repeat(3,1fr); } }
+.official-grid div span.k{ display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:var(--ink-faint); letter-spacing:0.05em; } .official-grid div span.v{ font-size:14px; font-weight:600; margin-top:3px; display:block; } .official-grid div span.v.link{ color:var(--accent); cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+
+.source-item{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:16px 18px; margin-top:10px; }
+.source-item-top{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; } .source-item .s-main{ flex:1; min-width:220px; }
+.source-item .s-main h4{ font-size:13.5px; font-family:var(--sans); font-weight:600; margin-top:8px; text-transform:none; letter-spacing:0; color:var(--ink); }
+.source-item .s-meta{ font-size:11.5px; color:var(--ink-soft); margin-top:8px; display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; } .source-item .s-meta div span.k{ display:block; font-family:var(--mono); font-size:9.5px; text-transform:uppercase; color:var(--ink-faint); }
+.source-item .s-hash{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); margin-top:10px; display:flex; align-items:center; gap:6px; }
+.hash-tip{ position:relative; cursor:help; border-bottom:1px dotted var(--ink-faint); } .hash-tip .tip{ display:none; position:absolute; bottom:130%; left:50%; transform:translateX(-50%); width:220px; background:var(--ink); color:#fff; font-family:var(--sans); font-size:11.5px; padding:9px 11px; border-radius:6px; line-height:1.4; z-index:5; } .hash-tip:hover .tip, .hash-tip:focus .tip{ display:block; }
+.archived-ok{ display:flex; align-items:center; gap:5px; color:var(--verified); font-size:12px; font-weight:600; white-space:nowrap; }
+
+.evidence-item{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:16px; margin-top:10px; display:flex; gap:16px; flex-wrap:wrap; }
+.evidence-photo{ width:100%; max-width:150px; aspect-ratio:4/3; border-radius:6px; background:linear-gradient(135deg,#DCE7DF,#C7D8CC); flex:none; display:flex; align-items:center; justify-content:center; color:#5C6E62; font-size:11px; font-family:var(--mono); text-align:center; padding:8px;}
+.evidence-meta{ flex:1; min-width:180px; font-size:12.5px; } .evidence-meta .tag-row{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+.evidence-meta .row{ display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--line); color:var(--ink-soft); } .evidence-meta .row b{ color:var(--ink); }
+.evidence-caveat{ margin-top:14px; font-size:12.5px; color:var(--ink-soft); background:var(--surface-sunk); border-left:3px solid var(--needed); padding:10px 14px; border-radius:0 6px 6px 0; }
+
+.compare-card{ display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center; margin-top:16px; } @media(max-width:640px){ .compare-card{ grid-template-columns:1fr; } .compare-vs{ justify-self:center; } }
+.compare-box{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:18px; text-align:center; } .compare-box .clabel{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:var(--ink-faint); letter-spacing:0.05em; }
+.compare-box .cval{ font-family:var(--serif); font-size:18px; font-weight:600; margin-top:8px; } .compare-vs{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); }
+.status-banner{ margin-top:16px; padding:14px 18px; border-radius:var(--radius-m); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; } .status-banner p{ font-size:12.5px; color:var(--ink-soft); max-width:60ch; margin-top:2px; }
+
+.stepper{ margin-top:10px; } .step-row{ display:flex; align-items:flex-start; gap:12px; padding:7px 0; }
+.step-dot{ width:16px; height:16px; border-radius:50%; border:2px solid var(--line-strong); background:var(--surface); flex:none; margin-top:2px; }
+.step-row.done .step-dot{ background:var(--accent); border-color:var(--accent); } .step-row.current .step-dot{ background:#fff; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-tint); }
+.step-label{ font-size:13px; color:var(--ink-faint); } .step-row.done .step-label, .step-row.current .step-label{ color:var(--ink); font-weight:600; }
+.no-investigation{ background:var(--surface-sunk); border-radius:var(--radius-m); padding:16px 18px; font-size:13px; color:var(--ink-soft); } .no-investigation b{ color:var(--ink); }
+.resolution-card{ margin-top:10px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:18px 20px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center; } .resolution-card p{ font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
+
+.outcome-grid{ display:grid; gap:14px 24px; grid-template-columns:repeat(2,1fr); margin-top:14px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:20px; } @media(min-width:600px){ .outcome-grid{ grid-template-columns:repeat(3,1fr); } }
+.outcome-grid div span.k{ display:block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:var(--ink-faint); } .outcome-grid div span.v{ font-size:13.5px; font-weight:600; margin-top:3px; display:block; }
+.outcome-assessment{ margin-top:14px; padding:14px 18px; border-radius:var(--radius-m); background:var(--needed-tint); border:1px solid rgba(176,121,31,0.25); font-size:13px; color:var(--ink); } .outcome-assessment b{ color:var(--needed); }
+.outcome-honesty{ margin-top:10px; font-size:12px; color:var(--ink-faint); font-style:italic; }
+
+.ledger{ margin-top:14px; position:relative; padding-left:34px; }
+.ledger::before{ content:""; position:absolute; left:10px; top:6px; bottom:6px; width:1px; background:repeating-linear-gradient(to bottom, var(--line-strong) 0 4px, transparent 4px 8px); }
+.ledger-entry{ position:relative; padding-bottom:22px; } .ledger-entry:last-child{ padding-bottom:0; }
+.ledger-stamp{ position:absolute; left:-34px; top:2px; width:21px; height:21px; border-radius:50%; background:var(--surface); border:2px solid var(--line-strong); display:flex; align-items:center; justify-content:center; }
+.ledger-entry.is-community .ledger-stamp{ border-color:var(--community); } .ledger-entry.is-verified .ledger-stamp{ border-color:var(--verified); } .ledger-entry.is-correction .ledger-stamp{ border-color:var(--needed); }
+.ledger-stamp svg{ width:10px; height:10px; } .ledger-date{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); } .ledger-body{ margin-top:4px; font-size:13.5px; }
+.ledger-diff{ margin-top:8px; display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:12px; } .diff-old{ background:var(--discrepancy-tint); color:var(--discrepancy); padding:2px 8px; border-radius:4px; text-decoration:line-through; } .diff-new{ background:var(--verified-tint); color:var(--verified); padding:2px 8px; border-radius:4px; }
+.ledger-locked{ margin-top:18px; font-size:11.5px; color:var(--ink-faint); font-family:var(--mono); display:flex; align-items:center; gap:6px; }
+
+.record-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; padding-top:24px; border-top:1px solid var(--line); }
+@media(max-width:640px){
+  .overview-timeline-cta{ width:100%; justify-content:center; }
+  .record-actions{ flex-direction:column; align-items:stretch; }
+  .record-actions .btn{ width:100%; justify-content:center; }
+}
+
+.form-grid{ display:grid; gap:16px; margin-top:20px; } .field label{ display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--ink); } .field .hint{ font-weight:400; color:var(--ink-faint); font-size:11.5px; margin-left:6px; }
+.field select, .field input[type=text], .field input[type=date], .field textarea, .field input[type=file]{ width:100%; font-family:inherit; font-size:13px; padding:10px 12px; border-radius:6px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); }
+.field textarea{ resize:vertical; min-height:80px; } .checkline{ display:flex; align-items:flex-start; gap:10px; font-size:12.5px; color:var(--ink-soft); margin-top:4px; } .checkline input{ margin-top:3px; }
+.form-foot-note{ font-size:11.5px; color:var(--ink-faint); margin-top:14px; } .submit-confirm{ display:none; background:var(--verified-tint); border:1px solid rgba(47,122,80,0.3); color:var(--verified); border-radius:var(--radius-m); padding:14px 16px; font-size:13px; margin-top:18px; } .submit-confirm.show{ display:block; }
+.workflow-strip{ display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; font-family:var(--mono); font-size:10px; color:var(--ink-soft); align-items:center; }
+.workflow-strip span.step{ background:var(--surface-sunk); padding:5px 9px; border-radius:100px; } .workflow-strip span.arrow{ color:var(--ink-faint); }
+
+.contractor-list{ margin-top:10px; } .contractor-list .row{ display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); font-size:13px; gap:10px; flex-wrap:wrap; } .contractor-list .row .name{ font-weight:600; }
+.contractor-note{ margin-top:18px; background:var(--surface-sunk); border-radius:var(--radius-m); padding:14px 16px; font-size:12.5px; color:var(--ink-soft); }
+
+.toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(16px); background:var(--ink); color:#fff; padding:12px 20px; border-radius:8px; font-size:13px; box-shadow:var(--shadow-modal); z-index:200; opacity:0; pointer-events:none; transition:opacity 0.2s ease, transform 0.2s ease; max-width:86vw; text-align:center; } .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ============================= INTERACTION PASS: tabs, drawer, accordion, motion ============================= */
+.r1-tabs{ display:flex; gap:4px; overflow-x:auto; margin-top:24px; padding-bottom:2px; border-bottom:1px solid var(--line); -webkit-overflow-scrolling:touch; }
+.r1-tab{ flex:none; font-family:var(--mono); font-size:12px; letter-spacing:0.03em; text-transform:uppercase; color:var(--ink-soft); background:none; border:none; padding:10px 14px; cursor:pointer; position:relative; white-space:nowrap; transition:color 0.2s ease; }
+.r1-tab:hover{ color:var(--ink); }
+.r1-tab.active{ color:var(--accent-dark); font-weight:700; }
+.r1-tab .ind{ position:absolute; left:10px; right:10px; bottom:-1px; height:2px; background:var(--accent); transform:scaleX(0); transition:transform 0.25s ease; }
+.r1-tab.active .ind{ transform:scaleX(1); }
+.r1-panel{ display:none; margin-top:26px; }
+.r1-panel.active{ display:block; animation:panelFade 0.25s ease; }
+@keyframes panelFade{ from{ opacity:0; transform:translateY(4px);} to{ opacity:1; transform:translateY(0);} }
+@media (prefers-reduced-motion: reduce){ .r1-panel.active{ animation:none; } }
+
+.ov-summary{ display:flex; flex-wrap:wrap; gap:28px; margin-top:20px; }
+.ov-stat .num{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--accent-dark); }
+.ov-stat .lbl{ font-size:11.5px; color:var(--ink-soft); margin-top:2px; max-width:160px; }
+.ov-unresolved button{ margin-top:8px; }
+.ov-mini-lifecycle{ margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.ov-mini-node{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 14px; text-align:center; font-size:11.5px; color:var(--ink-soft); flex:1 1 130px; max-width:170px; }
+.ov-mini-node .y{ font-family:var(--serif); font-weight:700; color:var(--accent-dark); font-size:15px; display:block; }
+.ov-mini-arrow{ color:var(--ink-faint); font-family:var(--mono); flex:0 0 auto; }
+@media(max-width:640px){
+  .ov-mini-lifecycle{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .ov-mini-node{ max-width:none; }
+  .ov-mini-arrow{ display:none; }
+}
+
+.reveal{ opacity:0; transform:translateY(14px); transition:opacity 0.5s ease, transform 0.5s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+
+.acc-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); box-shadow:var(--shadow-card); transition:transform 0.18s ease, box-shadow 0.18s ease; overflow:hidden; margin-bottom:12px; }
+.acc-card:hover{ transform:translateY(-2px); box-shadow:0 4px 18px rgba(28,36,48,0.09); }
+.acc-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 20px; cursor:pointer; background:none; border:none; width:100%; text-align:left; font-family:inherit; color:inherit; }
+.acc-head .ttl-wrap{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.type-eyebrow{ font-family:var(--mono); font-size:9px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint); }
+.type-external_event{ color:var(--disaster); }
+.type-repair_request{ color:var(--needed); }
+.acc-head .ttl{ font-family:var(--serif); font-size:15px; color:var(--ink); }
+.acc-head .yr{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); }
+.acc-head .chev{ font-family:var(--mono); color:var(--ink-faint); transition:transform 0.2s ease; flex:none; font-size:14px; }
+.acc-card.open .acc-head .chev{ transform:rotate(90deg); }
+.acc-body{ max-height:0; overflow:hidden; transition:max-height 0.28s ease; padding:0 20px; }
+.acc-card.open .acc-body{ padding-bottom:18px; }
+@media (prefers-reduced-motion: reduce){ .acc-body{ transition:none; } .acc-card:hover{ transform:none; } }
+
+.cid-link{ font-family:var(--mono); font-size:inherit; color:var(--accent); background:none; border:none; padding:0; cursor:pointer; border-bottom:1px solid transparent; transition:border-color 0.15s ease; }
+.cid-link:hover{ border-color:var(--accent); }
+.cid-link .go{ display:inline-block; transition:transform 0.15s ease; }
+.cid-link:hover .go{ transform:translateX(2px); }
+.why-link{ font-family:var(--mono); font-size:11px; color:var(--accent); background:none; border:none; cursor:pointer; text-decoration:underline; text-underline-offset:2px; padding:4px 2px; }
+
+.drawer-overlay{ position:fixed; inset:0; background:rgba(20,26,32,0.4); display:none; z-index:150; }
+.drawer-overlay.open{ display:block; }
+.drawer{ position:fixed; top:0; right:0; bottom:0; width:min(460px,92vw); background:var(--bg); box-shadow:-8px 0 32px rgba(20,26,34,0.25); z-index:151; transform:translateX(100%); transition:transform 0.28s ease; overflow-y:auto; }
+.drawer.open{ transform:translateX(0); }
+@media (prefers-reduced-motion: reduce){ .drawer{ transition:none; } }
+.drawer-inner{ padding:56px 24px 40px; position:relative; }
+.drawer-close{ position:absolute; top:16px; right:16px; z-index:5; background:var(--surface); border:1px solid var(--line-strong); border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; color:var(--ink-soft); cursor:pointer; }
+@media(max-width:640px){ .drawer{ width:100%; top:auto; height:88vh; border-radius:16px 16px 0 0; transform:translateY(100%); } .drawer.open{ transform:translateY(0); } }
+.drawer-eyebrow{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); }
+.drawer-inner h2{ font-size:21px; margin-top:8px; }
+.drawer-field{ display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:13px; }
+.drawer-field span.k{ color:var(--ink-soft); } .drawer-field span.v{ font-weight:600; text-align:right; }
+.drawer-section{ margin-top:24px; } .drawer-section h4{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; font-family:var(--sans); font-weight:700; color:var(--ink-soft); }
+.drawer-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.drawer-chips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+
+.sig-line-wrap{ margin-top:14px; padding:24px 6px 10px; }
+.sig-line{ position:relative; height:3px; background:var(--line-strong); border-radius:2px; }
+.sig-line .fill{ position:absolute; left:0; top:0; height:100%; width:0%; background:var(--accent); border-radius:2px; transition:width 1.1s ease; }
+.sig-nodes{ display:flex; justify-content:space-between; margin-top:14px; }
+.sig-node{ flex:1; text-align:center; opacity:0; transform:translateY(6px); transition:opacity 0.35s ease, transform 0.35s ease; }
+.sig-node.show{ opacity:1; transform:translateY(0); }
+.sig-node .y{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--accent-dark); }
+.sig-node .t{ font-family:var(--mono); font-size:9px; text-transform:uppercase; color:var(--ink-soft); margin-top:3px; letter-spacing:0.02em; }
+.sig-node.final .y{ color:var(--needed); }
+@media (prefers-reduced-motion: reduce){ .sig-node{ opacity:1; transform:none; transition:none; } .sig-line .fill{ transition:none; } }
+
+.ch-group{ margin-top:28px; }
+.ch-group h5{ font-family:var(--sans); font-size:12.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); font-weight:700; display:flex; align-items:center; }
+.ch-track{ position:relative; height:36px; background:var(--surface-sunk); border-radius:6px; margin-top:12px; }
+.ch-seg{ position:absolute; top:4px; bottom:4px; border-radius:4px; cursor:pointer; transition:width 0.7s ease, filter 0.15s ease, transform 0.15s ease; filter:brightness(1); width:0%; border:none; padding:0; }
+.ch-seg:hover, .ch-seg:focus-visible{ filter:brightness(1.15); transform:scaleY(1.1); }
+.ch-seg.armed{ width:var(--w); }
+.ch-labels{ display:flex; justify-content:space-between; margin-top:6px; font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); }
+.ch-info{ display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); font-size:11px; color:var(--accent); background:none; border:none; cursor:pointer; margin-left:8px; }
+.ch-gap-track{ background:repeating-linear-gradient(45deg, var(--surface-sunk) 0 6px, var(--line-strong) 6px 8px); border:1px dashed var(--line-strong); }
+.ch-note{ margin-top:10px; font-size:12px; color:var(--ink-soft); background:var(--surface-sunk); padding:10px 12px; border-radius:6px; display:none; }
+.ch-note.show{ display:block; }
+.chainage-explainer{ display:none; margin-top:12px; background:var(--surface-sunk); border-radius:8px; padding:12px 16px; font-size:12.5px; color:var(--ink-soft); }
+.chainage-explainer.show{ display:block; }
+.chainage-explainer p+p{ margin-top:8px; }
+
+.relnode.group{ background:var(--accent-tint); border-color:var(--accent); color:var(--accent-dark); font-weight:600; }
+.relnode.group .exp-ind{ font-family:var(--sans); }
+
+.project-card, .stat-card, .owph-card, .pattern-card, .diff-card, .level-card, .acc-card{ transition:transform 0.18s ease, box-shadow 0.18s ease; }
+.project-card:hover, .owph-card:hover{ transform:translateY(-2px); box-shadow:0 6px 20px rgba(28,36,48,0.08); cursor:pointer; }
+.btn{ transition:transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.btn:active{ transform:scale(0.97); }
+@media (prefers-reduced-motion: reduce){ .project-card:hover, .owph-card:hover, .btn:active, .acc-card:hover{ transform:none; } }
+
+.hero-line-wrap{ position:relative; height:20px; margin-top:22px; max-width:420px; }
+.hero-line{ position:absolute; left:0; top:50%; height:1px; background:var(--line-strong); width:0%; transition:width 1.6s ease 0.2s; }
+.hero-line.show{ width:100%; }
+.hero-dot{ position:absolute; top:50%; width:5px; height:5px; border-radius:50%; background:var(--accent); transform:translate(-50%,-50%) scale(0); transition:transform 0.3s ease; }
+.hero-dot.show{ transform:translate(-50%,-50%) scale(1); }
+@media (prefers-reduced-motion: reduce){ .hero-line{ transition:none; width:100%;} .hero-dot{ transition:none; transform:translate(-50%,-50%) scale(1);} }
+</style>
+
+<style>
+/* FINAL DESKTOP HERO ALIGNMENT */
+@media (min-width: 900px) {
+  .hero { text-align: center; }
+  .hero h1 { margin-left: auto; margin-right: auto; max-width: 22ch; }
+  .hero-sub { margin-left: auto; margin-right: auto; max-width: 66ch; }
+  .hero-actions { justify-content: center; }
+  .trust-strip { justify-content: center; }
+}
+
+
+/* FINAL DESKTOP HEADER RESPONSIVE FIX */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .search-box { display: none; }
+  nav.primary { gap: 18px; }
+  .header-inner { gap: 16px; }
+}
+@media (min-width: 1400px) {
+  .search-box { display: flex; width: 220px; }
+}
+</style>
+
+<style>
+/* MOBILE HEADER: brand + search + menu */
+.mobile-search-toggle, .mobile-search-row { display:none; }
+@media (max-width: 1023px) {
+  .header-inner { padding:0 18px; gap:10px; justify-content:space-between; min-height:72px; }
+  .brand { min-width:0; }
+  .brand-name { font-size:17px; }
+  .header-right { gap:2px; margin-left:auto; }
+  .header-contribute { display:none; }
+  .mobile-search-toggle { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .menu-toggle { display:inline-flex; flex:0 0 auto; }
+  .mobile-search-row { padding:0 18px 14px; background:var(--bg); border-top:1px solid var(--line); }
+  .mobile-search-row.open { display:block; }
+  .mobile-search-box { display:flex; align-items:center; gap:9px; width:100%; background:var(--surface); border:1px solid var(--line-strong); border-radius:100px; padding:10px 14px; }
+  .mobile-search-box input { width:100%; border:0; outline:0; background:transparent; color:var(--ink); font-family:inherit; font-size:14px; }
+}
+@media (max-width: 430px) {
+  .header-inner { padding-left:14px; padding-right:14px; }
+  .brand-name { font-size:16px; }
+}
+</style>
+<style>
+/* FINAL TRUST + EPISTEMIC LEGEND ALIGNMENT */
+.trust-strip,
+.epi-legend {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+}
+.epi-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin-top: 22px;
+}
+.trust-strip span,
+.epi-legend span {
+  justify-content: flex-start;
+}
+@media (max-width: 640px) {
+  .trust-strip,
+  .epi-legend {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div id="top" style="position:absolute; top:0; left:0; height:1px; width:1px;"></div>
+
+<header class="site">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="5" stroke="#3E5C76" stroke-width="1.6"/><path d="M7 17V11.5L13 7l6 4.5V17" stroke="#3E5C76" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 17h12" stroke="#3E5C76" stroke-width="1.6"/><circle cx="13" cy="13.2" r="1.3" fill="#B0791F"/></svg>
+        <span class="brand-name">OPENWORKS PH</span>
+      </div>
+      <span class="brand-tag">Public infrastructure, permanently documented.</span>
+    </div>
+    <nav class="primary" id="primaryNav">
+      <a data-nav="record0001" onclick="goToSection('record0001')">OWPH-0001</a>
+      <a data-nav="record0002" onclick="goToSection('record0002')">OWPH-0002</a>
+      <a data-nav="explorer" onclick="goToSection('explorer')">Explorer</a>
+      <a data-nav="howitworks" onclick="goToSection('howitworks')">How It Works</a>
+    </nav>
+    <div class="header-right">
+      <div class="search-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A93A0" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="headerSearch" type="text" placeholder="Search records" onkeydown="if(event.key==='Enter') handleHeaderSearch(this.value)"></div>
+      <button class="btn btn-primary btn-sm header-contribute" onclick="openContributeModal()">Contribute Evidence</button>
+      <button class="btn btn-ghost mobile-search-toggle" onclick="toggleMobileSearch()" aria-label="Search records" aria-expanded="false" aria-controls="mobileSearchRow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+      <button class="btn btn-ghost menu-toggle" onclick="toggleMobileNav()" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-search-row" id="mobileSearchRow">
+    <div class="mobile-search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A93A0" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="mobileHeaderSearch" type="text" placeholder="Search records" onkeydown="if(event.key==='Enter') { handleHeaderSearch(this.value); toggleMobileSearch(false); }">
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a onclick="toggleMobileNav();goToSection('record0001')">OWPH-0001 · Sta. Rita River</a>
+    <a onclick="toggleMobileNav();goToSection('record0002')">OWPH-0002 · Kalaklan River</a>
+    <a onclick="toggleMobileNav();goToSection('explorer')">Explorer</a>
+    <a onclick="toggleMobileNav();openContractorModal('Orani Construction and Supply Corp.')">Contractors</a>
+    <a onclick="toggleMobileNav();goToSection('map')">Map</a>
+    <a onclick="toggleMobileNav();goToSection('opendata')">Open Data</a>
+    <a onclick="toggleMobileNav();goToSection('howitworks')">How It Works</a>
+  </div>
+</header>
+
+<!-- ============================= HERO — OWPH-0001 Sta. Rita River ============================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">PILOT RESEARCH PROJECT — SEE DISCLAIMER BELOW</div>
+    <h1 style="margin-top:14px;">Government databases record contracts. OpenWorks records what happened to the public asset over time.</h1>
+    <p class="hero-sub"><b>OWPH-0001</b> begins in Sta. Rita River, Olongapo City — flood infrastructure, permanent public infrastructure record. What was built? What happened to it? What happened next?</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="goToSection('record0001')">Explore the record</button>
+      <button class="btn btn-outline" onclick="openContributeModal('OWPH-0001 — Sta. Rita River')">Contribute evidence</button>
+    </div>
+    <div class="hero-line-wrap" id="heroLineWrap"><div class="hero-line" id="heroLine"></div></div>
+    <div class="lifecycle" id="heroLifecycle"></div>
+    <div class="trust-strip"><span>Official records</span><span>Independent evidence</span><span>Version history</span><span>Corrections</span><span>Real-world outcomes</span></div>
+    <div class="epi-legend">
+      <span><i class="epi-sw" style="background:var(--official)"></i>Documented fact</span>
+      <span><i class="epi-sw" style="background:var(--verified)"></i>Reasonable relationship</span>
+      <span><i class="epi-sw" style="background:var(--needed)"></i>Unresolved relationship</span>
+      <span><i class="epi-sw" style="background:var(--ink-faint)"></i>Unknown</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= OWPH-0001 STA. RITA RIVER ============================= -->
+<section class="block wrap" id="record0001">
+  <div class="record0001">
+    <div class="r1-disclaimer"><b>OpenWorks PH is a pilot research project based on publicly available evidence.</b> Relationships between projects are not assumed unless supported by evidence. No office, contractor or individual named below is accused of wrongdoing.</div>
+
+    <div class="r1-head">
+      <div>
+        <div class="eyebrow">OWPH-0001</div>
+        <h2>Sta. Rita River</h2>
+        <div class="loc">Olongapo City · Flood Infrastructure · Permanent public infrastructure record</div>
+      </div>
+      <div class="r1-count"><div class="n" id="r1CountNum">0</div><div class="l">Documented lifecycle records / events</div><button class="count-info" id="countInfoBtn-r1" onclick="toggleCountInfo('r1')" aria-expanded="false">ⓘ what counts as a record?</button></div>
+    </div>
+    <div class="count-breakdown" id="countBreakdown-r1">
+      <div class="row"><span>2017</span><span>1 record</span></div>
+      <div class="row"><span>2019</span><span>2 records</span></div>
+      <div class="row"><span>2021</span><span>4 records</span></div>
+      <div class="row"><span>2025</span><span>1 repair request</span></div>
+      <div class="row total"><span>Total</span><span>8</span></div>
+      <div class="row related"><span>Related external event</span><span>2024 — Tropical Cyclone Carina</span></div>
+      <p>This event is connected to the record because the later official repair request attributes damage to Carina. It is not counted among the 8 documented records.</p>
+    </div>
+
+    <div class="r1-tabs" role="tablist" id="r1Tabs">
+      <button class="r1-tab active" role="tab" aria-selected="true" data-tab="overview" onclick="showRecordTab('r1','overview')">Overview<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="timeline" onclick="showRecordTab('r1','timeline')">Timeline<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="chainage" onclick="showRecordTab('r1','chainage')">Chainage<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="projects" onclick="showRecordTab('r1','projects')">Projects<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="evidence" onclick="showRecordTab('r1','evidence')">Evidence<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="sources" onclick="showRecordTab('r1','sources')">Sources<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="history" onclick="showRecordTab('r1','history')">History<span class="ind"></span></button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="r1-panel active" data-panel="overview" data-record="r1" id="r1-panel-overview" role="tabpanel">
+      <p class="r1-explain">Public records document multiple infrastructure interventions along Sta. Rita River across several years, including river improvement, rehabilitation, disaster damage and a later repair request. This is not eight duplicate projects — it is the beginning of a persistent public history for one river system.</p>
+
+      <div class="ov-summary">
+        <div class="ov-stat"><div class="num">2017 → 2025</div><div class="lbl">Documented timeline</div></div>
+        <div class="ov-stat"><div class="num count" id="ovCountEvents">0</div><div class="lbl">Documented lifecycle records / events</div></div>
+        <div class="ov-stat ov-unresolved"><div class="num count" id="ovCountUnresolved">0</div><div class="lbl">Major unresolved asset relationship</div>
+          <button class="btn btn-outline btn-sm" onclick="exploreUnresolved('r1','acc-centralq')">Explore →</button>
+        </div>
+      </div>
+
+      <div class="ov-mini-lifecycle">
+        <div class="ov-mini-node"><div class="y">2017</div>Improvement</div><div class="ov-mini-arrow">→</div>
+        <div class="ov-mini-node"><div class="y">2019</div>River works</div><div class="ov-mini-arrow">→</div>
+        <div class="ov-mini-node"><div class="y">2021</div>Rehabilitation</div><div class="ov-mini-arrow">→</div>
+        <div class="ov-mini-node"><div class="y">2024</div>Carina</div><div class="ov-mini-arrow">→</div>
+        <div class="ov-mini-node"><div class="y">2025</div>Repair request</div>
+      </div>
+      <button class="btn btn-primary overview-timeline-cta" style="margin-top:22px;" onclick="showRecordTab('r1','timeline')">Explore timeline →</button>
+
+      <div class="whyhere reveal">
+        <h4>Why begin here?</h4>
+        <p>OpenWorks PH begins in Sta. Rita, Olongapo City — the project creator's hometown.</p>
+        <p>The purpose of the first pilot is not to target a place or contractor. It is to test a simple question:</p>
+        <p class="q">Can the public history of one local infrastructure system be reconstructed clearly, fairly and permanently from public evidence?</p>
+        <p>If the methodology works here, it can be applied elsewhere.</p>
+      </div>
+
+      <div class="hierarchy reveal">
+        <div class="hbox root">STA. RITA RIVER</div>
+        <div class="harrow">↓</div><div class="hbox">PUBLIC ASSET</div>
+        <div class="harrow">↓</div><div class="hbox">PROJECTS / CONTRACTS / EVENTS</div>
+        <div class="harrow">↓</div><div class="hbox">EVIDENCE</div>
+        <div class="harrow">↓</div><div class="hbox" style="border-color:var(--needed); color:var(--needed);">WHAT HAPPENED NEXT?</div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="r1-panel" data-panel="timeline" data-record="r1" id="r1-panel-timeline" role="tabpanel">
+      <div class="sig-line-wrap">
+        <div class="sig-line" id="sigLine"><div class="fill" id="sigLineFill"></div></div>
+        <div class="sig-nodes" id="sigNodes"></div>
+      </div>
+      <p class="sub" style="margin-top:22px;">Click any event to see the underlying record. Where OpenWorks has reconciled a relationship between records, that reasoning sits alongside it.</p>
+      <div id="staRitaAccordion" style="margin-top:16px;"></div>
+
+      <h3 style="margin-top:40px; font-size:17px;">Evidence relationships</h3>
+      <p class="sub">Sta. Rita River sits at the centre. Click a group to expand its individual records; select a record to see what it's related to.</p>
+      <div class="relgraph" id="srRelgraph"><svg class="rellines" id="srRellines"></svg><div class="relgraph-nodes" id="srRelnodes"></div></div>
+      <div class="rel-legend">
+        <span><i class="line-sample"></i>Adjacent / same river / same bank</span>
+        <span><i class="line-sample"></i>Opposite bank</span>
+        <span><i class="line-sample"></i>Later event</span>
+        <span><i class="line-sample dashed"></i>Relationship unresolved</span>
+      </div>
+
+      <h3 style="margin-top:40px; font-size:17px; letter-spacing:0.02em;">Did it work?</h3>
+      <p class="sub">Infrastructure delivered, infrastructure functioning, and public outcome achieved are three different questions. A flood occurring after infrastructure was built is not treated as proof the infrastructure failed.</p>
+      <div class="outcome-layers">
+        <div class="outcome-layer-row"><span class="olabel">Infrastructure delivered</span><span class="onote">Some documented works appear completed.</span><span class="ostatus">Mixed / partially documented</span></div>
+        <div class="outcome-layer-row"><span class="olabel">Infrastructure still functioning</span><span class="onote">No independent inspection connects specific works to current condition.</span><span class="ostatus">Evidence incomplete</span></div>
+        <div class="outcome-layer-row"><span class="olabel">Later damage documented</span><span class="onote">Tabacuhan revetment, following Tropical Cyclone Carina.</span><span class="ostatus">Yes — 2024/2025</span></div>
+        <div class="outcome-layer-row"><span class="olabel">Repair completed</span><span class="onote">Repair request recorded 26 February 2025; current status is Under Processing.</span><span class="ostatus">Unknown</span></div>
+        <div class="outcome-layer-row"><span class="olabel">Flood-risk outcome</span><span class="onote">No rainfall or flood-event comparison connected yet.</span><span class="ostatus">Not yet established</span></div>
+      </div>
+    </div>
+
+    <!-- CHAINAGE -->
+    <div class="r1-panel" data-panel="chainage" data-record="r1" id="r1-panel-chainage" role="tabpanel">
+      <p class="sub">Timeline answers when. Chainage answers where. Segments are drawn to relative scale within each group — hover or tap a segment for details. <button class="ch-info" onclick="toggleChainageInfo('r1')">ⓘ what is chainage?</button></p><div class="chainage-explainer" id="chainageExplainer-r1"><p>Chainage is a way engineers identify distance along an infrastructure alignment. For example, Sta. 8+593.60 represents a point approximately 8,593.6 metres from the project’s reference starting point.</p><p>Reference starting points can vary between engineering records, so OpenWorks does not assume stationing is directly comparable across different projects unless the evidence supports it.</p></div>
+      <div class="chainage-view" id="chainageView"></div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="r1-panel" data-panel="projects" data-record="r1" id="r1-panel-projects" role="tabpanel">
+      <p class="sub">Every documented project or request along Sta. Rita River. Click any card to open its full record.</p>
+      <div id="staRitaProjectsList" class="project-grid" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- EVIDENCE -->
+    <div class="r1-panel" data-panel="evidence" data-record="r1" id="r1-panel-evidence" role="tabpanel">
+      <p class="sub">The evidence behind each claim above, with its level, origin and what OpenWorks drew from it.</p>
+      <div id="staRitaEvidenceList" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="r1-panel" data-panel="sources" data-record="r1" id="r1-panel-sources" role="tabpanel">
+      <p class="sub">For this pilot page, most records are Level A — official government records.</p>
+      <div class="lineage-wrap"><table class="lineage" id="srLineageTable"></table></div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="r1-panel" data-panel="history" data-record="r1" id="r1-panel-history" role="tabpanel">
+      <div id="historyCollapsed">
+        <p class="sub">Last updated: 30 August 2026</p>
+        <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="expandHistory('r1')">View history →</button>
+      </div>
+      <p class="sub" id="historyIntro" style="display:none; margin-top:4px;">Corrections do not erase history. They become part of it. If new evidence changes a relationship later, the previous interpretation is preserved alongside the reason it changed.</p>
+      <div class="ledger" id="srVersions" style="display:none; margin-top:18px;"></div>
+    </div>
+
+    <div class="record-actions">
+      <button class="btn btn-primary" onclick="openContributeModal('OWPH-0001 — Sta. Rita River')">Contribute Evidence</button>
+      <button class="btn btn-outline" onclick="openCorrectionModal()">Request Correction</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= OTHER PILOT RECORDS (compact teaser, keeps Kalaklan secondary on homepage) ============================= -->
+<section class="block-compact wrap">
+  <div class="other-records">
+    <div class="eyebrow">Other pilot records</div>
+    <div class="other-record-card">
+      <div>
+        <div class="idtag">OWPH-0002</div>
+        <h3>Kalaklan River</h3>
+        <p>10 documented public records / interventions, 2017–2026. Preserved from OpenWorks PH's original reconciliation.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="goToSection('record0002')">Explore record →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= IMPORTANT METHODOLOGY MESSAGE ============================= -->
+<section class="block wrap" style="border-top:1px solid var(--line); padding-top:44px;">
+  <div class="final-message">
+    <div class="eyebrow" style="margin-bottom:18px;">Methodology</div>
+    <p class="line2">Reconciliation can reveal discrepancies — but it can also explain them.</p>
+    <p class="line1" style="margin-top:14px;">The goal is not to make records look suspicious. The goal is to make their relationships understandable.</p>
+    <p class="line1" style="margin-top:18px; max-width:64ch; margin-left:auto; margin-right:auto;">Sta. Rita demonstrates this principle throughout Record #0001: the 2019 records initially appear as multiple similar projects — reconciliation shows they are adjacent. The 2021 records appear to overlap — reconciliation shows some are on opposite river banks and others are contiguous packages. The 2025 repair request creates a possible relationship with previous infrastructure, but the evidence currently does not establish which asset was damaged. This is exactly how OpenWorks should behave.</p>
+  </div>
+</section>
+
+<!-- ============================= THE OPENWORKS METHOD ============================= -->
+<section class="block wrap">
+  <div class="section-head"><div><h2>The OpenWorks method</h2><p>Not every project contains every stage. Missing stages remain visibly missing — OpenWorks does not fabricate completeness.</p></div></div>
+  <div class="lifecycle" id="methodLifecycle"></div>
+</section>
+
+<!-- ============================= HOW OPENWORKS IS DIFFERENT ============================= -->
+<section class="block wrap" id="methodology">
+  <div class="section-head"><div><h2>How OpenWorks is different.</h2></div></div>
+  <div class="diff-grid">
+    <div class="diff-card"><h4>Government transparency systems</h4><p class="q">What does government currently report?</p></div>
+    <div class="diff-card"><h4>Open-data / civic-data platforms</h4><p class="q">What public data exists, and how can we access or analyse it?</p></div>
+    <div class="diff-card hi"><h4>OpenWorks PH</h4><p class="q">What happened to this public asset over time?</p></div>
+  </div>
+  <p class="compare-foot">Government publishes the record. Others make the data accessible and analyse it. OpenWorks preserves what happened next. OpenWorks PH does not replace existing transparency systems — it connects their records across time.</p>
+</section>
+
+<!-- ============================= OWPH-0002 KALAKLAN RIVER ============================= -->
+<section class="block wrap" id="record0002">
+  <div class="record0001">
+    <div class="r1-disclaimer"><b>OpenWorks PH is a pilot research project based on publicly available evidence.</b> Relationships between projects are not assumed unless supported by evidence. No office, contractor or individual named below is accused of wrongdoing.</div>
+
+    <div class="r1-head">
+      <div><div class="eyebrow">OWPH-0002</div><h2>Kalaklan River</h2><div class="loc">Olongapo City · Flood Infrastructure · Documented public works history: 2017–2026</div></div>
+      <div class="r1-count"><div class="n" id="r2CountNum">0</div><div class="l">Documented public records / interventions</div><button class="count-info" id="countInfoBtn-r2" onclick="toggleCountInfo('r2')" aria-expanded="false">ⓘ what counts as a record?</button></div>
+    </div>
+    <div class="count-breakdown" id="countBreakdown-r2">
+      <div class="row"><span>2017</span><span>2 records</span></div>
+      <div class="row"><span>2018–2019</span><span>1 record</span></div>
+      <div class="row"><span>2020</span><span>1 record</span></div>
+      <div class="row"><span>2021</span><span>1 record</span></div>
+      <div class="row"><span>2022</span><span>3 records</span></div>
+      <div class="row"><span>2023</span><span>1 record</span></div>
+      <div class="row"><span>2026</span><span>1 planned allocation</span></div>
+      <div class="row total"><span>Total</span><span>10</span></div>
+    </div>
+
+    <div class="r1-tabs" role="tablist" id="r2Tabs">
+      <button class="r1-tab active" role="tab" aria-selected="true" data-tab="overview" onclick="showRecordTab('r2','overview')">Overview<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="timeline" onclick="showRecordTab('r2','timeline')">Timeline<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="chainage" onclick="showRecordTab('r2','chainage')">Chainage<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="projects" onclick="showRecordTab('r2','projects')">Projects<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="evidence" onclick="showRecordTab('r2','evidence')">Evidence<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="sources" onclick="showRecordTab('r2','sources')">Sources<span class="ind"></span></button>
+      <button class="r1-tab" role="tab" aria-selected="false" data-tab="history" onclick="showRecordTab('r2','history')">History<span class="ind"></span></button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="r1-panel active" data-panel="overview" data-record="r2" id="r2-panel-overview" role="tabpanel">
+      <p class="r1-explain">Multiple official records document different interventions, rehabilitation works, maintenance activities and future allocations along the Kalaklan River system — OpenWorks PH's second pilot record, preserved from the original reconciliation. This is not ten duplicate projects — it is the persistent public history of one river system.</p>
+
+      <div class="ov-summary">
+        <div class="ov-stat"><div class="num">2017 → 2026</div><div class="lbl">Documented timeline</div></div>
+        <div class="ov-stat"><div class="num count" id="ovCountEventsKal">0</div><div class="lbl">Documented public records / interventions</div></div>
+        <div class="ov-stat ov-unresolved"><div class="num count" id="ovCountUnresolvedKal">0</div><div class="lbl">Unresolved asset relationships</div>
+          <button class="btn btn-outline btn-sm" onclick="exploreUnresolved('r2','acc-kal-unresolved')">Explore →</button>
+        </div>
+      </div>
+
+      <div class="ov-mini-lifecycle">
+        <div class="ov-mini-node"><div class="y">2017</div>Allocation</div><div class="ov-mini-arrow">→</div>
+        <div class="ov-mini-node"><div class="y">2020</div>Rehabilitation</div><div class="ov-mini-arrow">→</div>
+        <div class="ov-mini-node"><div class="y">2022</div>Verification needed</div><div class="ov-mini-arrow">→</div>
+        <div class="ov-mini-node"><div class="y">2023</div>Maintenance</div><div class="ov-mini-arrow">→</div>
+        <div class="ov-mini-node"><div class="y">2026</div>Planned</div>
+      </div>
+      <button class="btn btn-primary overview-timeline-cta" style="margin-top:22px;" onclick="showRecordTab('r2','timeline')">Explore timeline →</button>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="r1-panel" data-panel="timeline" data-record="r2" id="r2-panel-timeline" role="tabpanel">
+      <div class="sig-line-wrap">
+        <div class="sig-line" id="sigLineKal"><div class="fill" id="sigLineFillKal"></div></div>
+        <div class="sig-nodes" id="sigNodesKal"></div>
+      </div>
+      <p class="sub" style="margin-top:22px;">Click any record to see its detail. Chainage, contract IDs and offices are shown exactly as documented, including where they overlap or conflict.</p>
+      <div id="kalAccordion" style="margin-top:16px;"></div>
+
+      <h3 style="margin-top:40px; font-size:17px;">Evidence relationships</h3>
+      <p class="sub">Records as nodes, connected by relationship type. Solid lines mark established relationships; dashed lines mark relationships that are not yet resolved.</p>
+      <div class="relgraph" id="relgraph"><svg class="rellines" id="rellines"></svg><div class="relgraph-nodes" id="relnodes"></div></div>
+      <div class="rel-legend">
+        <span><i class="line-sample"></i>Confirmed related</span><span><i class="line-sample"></i>Same river system / maintenance</span>
+        <span><i class="line-sample dashed"></i>Overlapping chainage</span><span><i class="line-sample dashed"></i>Relationship unresolved / unknown</span>
+      </div>
+
+      <h3 style="margin-top:40px; font-size:17px; letter-spacing:0.02em;">Did it work?</h3>
+      <p class="sub">Completion and effectiveness are different questions.</p>
+      <div class="didwork-banner">Outcome assessment not yet available for this asset.</div>
+      <div class="outcome-layers">
+        <div class="outcome-layer-row"><span class="olabel">Infrastructure delivered</span><span class="onote">Several contracted works are recorded as completed; two 2022 records remain Verification Needed.</span><span class="ostatus">Mixed / partially documented</span></div>
+        <div class="outcome-layer-row"><span class="olabel">Infrastructure functioning</span><span class="onote">No independent engineering inspection on file for this pilot page.</span><span class="ostatus">Not yet available</span></div>
+        <div class="outcome-layer-row"><span class="olabel">Public outcome achieved</span><span class="onote">No flood-event or rainfall comparison data connected yet.</span><span class="ostatus">Not yet available</span></div>
+      </div>
+    </div>
+
+    <!-- CHAINAGE -->
+    <div class="r1-panel" data-panel="chainage" data-record="r2" id="r2-panel-chainage" role="tabpanel">
+      <p class="sub">Timeline answers when. Chainage answers where. Segments are drawn to relative scale within each group. <button class="ch-info" onclick="toggleChainageInfo('r2')">ⓘ what is chainage?</button></p><div class="chainage-explainer" id="chainageExplainer-r2"><p>Chainage is a way engineers identify distance along an infrastructure alignment. For example, Sta. 2+920 represents a point approximately 2,920 metres from the project’s reference starting point.</p><p>Reference starting points can vary between engineering records, so OpenWorks does not assume stationing is directly comparable across different projects unless the evidence supports it.</p></div>
+      <div class="chainage-view" id="kalChainageView"></div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="r1-panel" data-panel="projects" data-record="r2" id="r2-panel-projects" role="tabpanel">
+      <p class="sub">Every documented record along Kalaklan River. Click any card to open its full record.</p>
+      <div id="kalProjectsList" class="project-grid" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- EVIDENCE -->
+    <div class="r1-panel" data-panel="evidence" data-record="r2" id="r2-panel-evidence" role="tabpanel">
+      <p class="sub">The evidence behind each claim above, with its level, origin and what OpenWorks drew from it.</p>
+      <div id="kalEvidenceList" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="r1-panel" data-panel="sources" data-record="r2" id="r2-panel-sources" role="tabpanel">
+      <p class="sub">For this pilot page, most records are Level A — official government records.</p>
+      <div class="lineage-wrap"><table class="lineage" id="lineageTable"></table></div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="r1-panel" data-panel="history" data-record="r2" id="r2-panel-history" role="tabpanel">
+      <div id="historyCollapsedKal">
+        <p class="sub">Last updated: 30 August 2026</p>
+        <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="expandHistory('r2')">View history →</button>
+      </div>
+      <p class="sub" id="historyIntroKal" style="display:none; margin-top:4px;">Corrections do not erase history. They become part of it.</p>
+      <div class="ledger" id="r1Versions" style="display:none; margin-top:18px;"></div>
+    </div>
+
+    <div class="record-actions">
+      <button class="btn btn-primary" onclick="openContributeModal('OWPH-0002 — Kalaklan River')">Contribute Evidence</button>
+      <button class="btn btn-outline" onclick="openCorrectionModal()">Request Correction</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PILOT BANNER ============================= -->
+<section class="pilot" id="pilot">
+  <div class="wrap pilot-grid">
+    <div>
+      <div class="eyebrow">Pilot Methodology · Designed to be portable</div>
+      <h2>Olongapo City <small>Flood Infrastructure</small></h2>
+      <p>OpenWorks PH begins with two infrastructure records in Olongapo City. The purpose of the pilot is to demonstrate a method for reconstructing the public history of infrastructure assets across time — a methodology future maintainers, researchers, civic-tech organisations, journalists, universities, government institutions and communities can apply to other public assets and locations.</p>
+      <button class="btn btn-primary" onclick="goToSection('explorer')">View the Explorer</button>
+    </div>
+    <div class="pilot-card">
+      <div class="pilot-card-eyebrow">Current Pilot</div>
+      <div class="pilot-card-row"><span>Location</span><b>Olongapo City</b></div>
+      <div class="pilot-card-row"><span>OWPH-0001</span><b>Sta. Rita River</b></div>
+      <div class="pilot-card-row"><span>OWPH-0002</span><b>Kalaklan River</b></div>
+      <div class="pilot-card-row"><span>Record status</span><b>Actively appended</b></div>
+      <div class="pilot-card-eyebrow" style="margin-top:16px;">Potential Application</div>
+      <div class="pilot-card-row"><span>Reach</span><b>Other municipalities → provinces → nationwide</b></div>
+      <div class="pilot-card-note">Possible future adoption — not a committed expansion roadmap.</div>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap"><div class="stats-grid" id="statsGrid"></div><div class="mock-note">Metrics reflect the reconciled pilot dataset only.</div></section>
+
+<!-- ============================= PROJECT EXPLORER ============================= -->
+<section class="block wrap" id="explorer">
+  <div class="section-head"><div><h2>Explorer</h2><p>The reconciled pilot records currently in OpenWorks PH. Additional records appear only once real evidence has been reconciled — this prototype does not display invented projects.</p></div></div>
+  <div class="explorer-index">
+    <div class="owph-card">
+      <div class="idtag">OWPH-0001</div><h3>Sta. Rita River</h3><div class="loc">Olongapo City</div>
+      <p>8 documented lifecycle records / events.</p>
+      <footer><span class="pill pill-review"><i class="pill-dot"></i>Verification ongoing</span><button class="btn btn-outline btn-sm" onclick="goToSection('record0001')">View permanent record</button></footer>
+    </div>
+    <div class="owph-card">
+      <div class="idtag">OWPH-0002</div><h3>Kalaklan River</h3><div class="loc">Olongapo City</div>
+      <p>10 documented public records / interventions.</p>
+      <footer><span class="pill pill-review"><i class="pill-dot"></i>Verification ongoing</span><button class="btn btn-outline btn-sm" onclick="goToSection('record0002')">View permanent record</button></footer>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= HOW IT WORKS ============================= -->
+<section class="block wrap" id="howitworks">
+  <div class="section-head"><div><h2>How evidence is classified</h2><p>OpenWorks PH does not determine guilt or innocence. It documents evidence, discrepancies and official outcomes, organised into four evidence levels.</p></div></div>
+  <div class="levels-grid">
+    <div class="level-card level-a"><div class="level-letter">A</div><h4>Official Records</h4><ul><li>Government procurement, budget and audit records</li><li>Court and agency documents</li></ul></div>
+    <div class="level-card level-b"><div class="level-letter">B</div><h4>Independent Professional Source</h4><ul><li>Journalism</li><li>Engineering, academic or professional investigations</li></ul></div>
+    <div class="level-card level-c"><div class="level-letter">C</div><h4>Field Evidence</h4><ul><li>Geotagged photos, videos</li><li>Inspection evidence and site documentation</li></ul></div>
+    <div class="level-card level-d"><div class="level-letter">D</div><h4>Community Report</h4><ul><li>Submitted evidence awaiting verification</li></ul></div>
+  </div>
+
+  <div class="section-head" style="margin-top:44px;"><div><h2 style="font-size:19px;">Four data types, never blurred</h2></div></div>
+  <div class="datatypes-grid">
+    <div class="datatype-card"><span class="tag tag-official">Official Data</span><p>Information published by government institutions.</p></div>
+    <div class="datatype-card"><span class="tag tag-community">Community Submission</span><p>Information submitted by members of the public.</p></div>
+    <div class="datatype-card"><span class="tag tag-verified">Verified Evidence</span><p>Evidence that has completed OpenWorks verification.</p></div>
+    <div class="datatype-card"><span class="tag tag-analysis">Platform Analysis</span><p>Analysis produced by comparing documented records.</p></div>
+  </div>
+
+  <div class="corrections-box">
+    <div class="corrections-box-top">
+      <div><h4 style="font-size:15px;">Contribution &amp; correction workflow</h4><p>Anyone can submit evidence. Only verified information enters the canonical record. All changes appear in version history.</p></div>
+      <button class="btn btn-outline" onclick="openCorrectionModal()">Request Correction</button>
+    </div>
+    <div class="workflow-strip">
+      <span class="step">Submitted</span><span class="arrow">→</span><span class="step">Source check</span><span class="arrow">→</span><span class="step">Evidence review</span><span class="arrow">→</span>
+      <span class="step">Relationship review</span><span class="arrow">→</span><span class="step">Verified / Rejected / More information needed</span><span class="arrow">→</span><span class="step">Canonical record updated</span>
+    </div>
+  </div>
+  <div class="verify-note" style="margin-top:24px;"><b>Core principle:</b> we don't verify opinions. We verify evidence. <b>Nothing disappears from the history.</b></div>
+</section>
+
+<!-- ============================= MAP ============================= -->
+<section class="block-compact wrap" id="map">
+  <div class="section-head small"><div><div class="eyebrow" style="margin-bottom:6px;">Supporting navigation</div><h2>Explore infrastructure geographically</h2><p>The map helps you find a record by location. It should not feel like another infrastructure map — the permanent record is where each asset's full history lives.</p></div></div>
+  <div class="map-toggles" id="mapToggles">
+    <button class="btn btn-outline btn-sm active" data-cat="project" onclick="toggleMapCat('project', this)">Projects</button>
+    <button class="btn btn-outline btn-sm active" data-cat="rehabilitation" onclick="toggleMapCat('rehabilitation', this)">Rehabilitation</button>
+    <button class="btn btn-outline btn-sm active" data-cat="maintenance" onclick="toggleMapCat('maintenance', this)">Maintenance</button>
+    <button class="btn btn-outline btn-sm active" data-cat="unresolved" onclick="toggleMapCat('unresolved', this)">Unresolved relationships</button>
+    <button class="btn btn-outline btn-sm active" data-cat="disaster" onclick="toggleMapCat('disaster', this)">Disaster / repair events</button>
+    <button class="btn btn-outline btn-sm" data-cat="flood" onclick="toggleMapCat('flood', this)">Flood events</button>
+  </div>
+  <div class="map-shell">
+    <div class="map-canvas" id="mapCanvas">
+      <svg class="basemap" viewBox="0 0 600 340" preserveAspectRatio="none">
+        <rect width="600" height="340" fill="#DCE7DE"/>
+        <path d="M0,55 C120,82 160,36 260,63 C360,90 380,36 470,50 C520,57 560,45 600,55 L600,0 L0,0 Z" fill="#CFE0D1"/>
+        <path d="M0,340 C90,300 140,326 210,300 C300,264 340,308 420,290 C480,278 540,300 600,282 L600,340 Z" fill="#CFE0D1"/>
+        <path d="M40,10 C90,72 70,136 130,190 C190,244 170,290 210,335" stroke="#9FC3D6" stroke-width="13" fill="none" opacity="0.85"/>
+        <path d="M40,10 C90,72 70,136 130,190 C190,244 170,290 210,335" stroke="#B7D6E4" stroke-width="5" fill="none"/>
+        <path d="M320,0 C330,54 300,100 340,145 C380,190 360,235 400,290 C420,317 430,330 420,340" stroke="#9FC3D6" stroke-width="9" fill="none" opacity="0.85"/>
+      </svg>
+      <div class="map-zone-label" style="left:6%; top:60%;">Sta. Rita (approx.)</div>
+      <div class="map-zone-label" style="left:52%; top:6%;">Kalaklan (approx.)</div>
+      <div class="map-zone-label" style="left:66%; top:66%;">Mabayuan</div>
+    </div>
+    <div id="floodNote"></div>
+    <div class="map-caption">
+      <div class="map-legend">
+        <span><i class="legend-sq" style="background:var(--planned)"></i>project</span>
+        <span><i class="legend-sq" style="background:var(--official)"></i>rehabilitation</span>
+        <span><i class="legend-sq" style="background:var(--indep)"></i>maintenance</span>
+        <span><i class="legend-sq" style="background:var(--needed)"></i>unresolved</span>
+        <span><i class="legend-sq" style="background:var(--disaster)"></i>disaster / repair</span>
+      </div>
+      <div class="mock-note">Prototype visualization — locations approximate where exact coordinates are unavailable, and never invented.</div>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap" id="opendata">
+  <div class="section-head"><div><h2>The public record should remain public.</h2><p>The permanent public record should be portable rather than dependent on a single website, organisation or individual. Where technically and legally feasible, OpenWorks records should be exportable in open, documented formats so that the evidence history can survive even if one implementation disappears.</p></div></div>
+  <div class="opendata">
+    <div><div class="opendata-meta"><span>Data version: v0.1 Prototype</span><span>Snapshot: August 2026</span></div></div>
+    <div class="opendata-actions">
+      <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — download is not yet connected.')">Download CSV</button>
+      <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — download is not yet connected.')">Download JSON</button>
+      <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — view sources not yet connected.')">View Sources</button>
+      <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — documentation coming with the real system.')">API</button>
+      <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — version history export not yet connected.')">Version History</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= BUILT TO BE ADOPTED ============================= -->
+<section class="block-compact wrap" id="adopt">
+  <div class="adopt-box">
+    <div class="section-head" style="margin-bottom:14px;"><div><h2>Built to be adopted.</h2></div></div>
+    <p>OpenWorks PH is designed as an open civic-tech methodology and reference implementation. The project does not need to remain dependent on its original creator or on a single organisation. Its methodology, data structure and reference implementation are intended to be documented so that others can study, reuse, adapt and extend the approach under the project's applicable open licences.</p>
+    <div class="adopt-links">
+      <button class="btn btn-outline btn-sm" onclick="showToast('Coming with open-source release.')">View Source Code →</button>
+      <button class="btn btn-outline btn-sm" onclick="showToast('Coming with open-source release.')">Read the Methodology →</button>
+      <button class="btn btn-outline btn-sm" onclick="showToast('Coming with open-source release.')">Adopt OpenWorks →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PROJECT STATUS ============================= -->
+<section class="block-compact wrap">
+  <div class="status-box">
+    <div class="eyebrow">Project Status</div>
+    <div class="status-chips">
+      <span class="pill pill-review"><i class="pill-dot"></i>Pilot / Reference Implementation</span>
+      <span class="pill pill-verified"><i class="pill-dot"></i>Open for adoption</span>
+    </div>
+    <p>The original project demonstrates the OpenWorks methodology using reconciled infrastructure records from Olongapo City. Future implementations may be independently maintained by other organisations or communities. The methodology is intentionally transferable.</p>
+  </div>
+</section>
+
+<!-- ============================= ADOPT OPENWORKS ============================= -->
+<section class="block-compact wrap">
+  <div class="section-head"><div><h2>Adopt OpenWorks</h2><p>For organisations and communities, not ordinary visitors.</p></div></div>
+  <p style="font-size:13.5px; color:var(--ink-soft); max-width:70ch;">OpenWorks PH is designed so that the methodology can continue without depending on its original creator. Organisations and communities may eventually use the open-source materials to:</p>
+  <ul class="adopt-list">
+    <li>Establish infrastructure records in another location</li>
+    <li>Extend an existing public-asset history</li>
+    <li>Connect additional official sources</li>
+    <li>Develop independent verification workflows</li>
+    <li>Add engineering or outcome evidence</li>
+    <li>Build their own implementation of the methodology</li>
+  </ul>
+  <button class="btn btn-outline btn-sm" onclick="showToast('Coming with open-source release.')">Adoption guide →</button>
+</section>
+
+<!-- ============================= THE METHOD CAN TRAVEL ============================= -->
+<section class="block-compact wrap">
+  <div class="section-head"><div><h2>The method can travel.</h2><p>OpenWorks does not have to grow into one enormous centralised database. The methodology itself can spread.</p></div></div>
+  <div class="travel-flow">
+    <div class="travel-node">One asset</div><div class="travel-arrow">↓</div>
+    <div class="travel-node">Another asset</div><div class="travel-arrow">↓</div>
+    <div class="travel-node">Another community</div><div class="travel-arrow">↓</div>
+    <div class="travel-node hi">Independent implementations</div>
+  </div>
+</section>
+
+
+<section class="block wrap">
+  <div class="section-head"><div><h2>How the ecosystem works</h2><p>OpenWorks does not replace government databases, and it is a method, not a monopoly — it connects and preserves information from multiple sources, and is designed to run as more than one implementation.</p></div></div>
+  <div class="ecosystem">
+    <div class="eco-row">
+      <div class="eco-box"><div class="eco-title">Government Sources</div><div class="eco-items">DPWH · DBM · DILG · PhilGEPS · COA · NDRRMC · LGUs</div></div>
+      <div class="eco-box"><div class="eco-title">Independent Sources</div><div class="eco-items">Journalists · Academics · NGOs · Engineers</div></div>
+      <div class="eco-box"><div class="eco-title">Citizens</div><div class="eco-items">Residents near infrastructure sites</div></div>
+    </div>
+    <div class="eco-arrow">↓ ↓ ↓</div>
+    <div class="eco-row">
+      <div class="eco-box"><div class="eco-title">Official Records</div><div class="eco-items">Contracts, budgets, status, disaster requests</div></div>
+      <div class="eco-box"><div class="eco-title">Independent Evidence</div><div class="eco-items">Reporting, research, assessments</div></div>
+      <div class="eco-box"><div class="eco-title">Field Evidence</div><div class="eco-items">Photos, video, site documentation</div></div>
+    </div>
+    <div class="eco-arrow">↓</div>
+    <div class="eco-box eco-center" style="width:100%; max-width:420px;"><div class="eco-title">OpenWorks Methodology</div><div class="eco-items">Reconciliation · Evidence Levels · Permanent History</div></div>
+    <div class="eco-arrow">↓</div>
+    <div class="eco-box" style="width:100%; max-width:420px;"><div class="eco-title">Independent Implementations</div><div class="eco-items">Olongapo pilot (this site) · Future implementations elsewhere</div></div>
+    <div class="eco-arrow">↓</div>
+    <div class="eco-box" style="width:100%; max-width:640px;"><div class="eco-title">Used by</div><div class="eco-items">Journalists · Researchers · Auditors · Government · Communities · Civil society</div></div>
+
+  </div>
+</section>
+
+<section class="block wrap"><div class="final-message"><p class="line1">Government databases record contracts.</p><p class="line2">OpenWorks records what happened to the public asset over time.</p></div></section>
+
+<section class="block wrap">
+  <div class="section-head" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;"><div><h2>Transparency should lead somewhere.</h2></div></div>
+  <div class="success-chips">
+    <span>Project corrected</span><span>Infrastructure repaired</span><span>Government record updated</span><span>Audit initiated</span>
+    <span>Investigation completed</span><span>Contractor cleared</span><span>Journalistic investigation supported</span>
+    <span>Community concern resolved</span><span>Infrastructure shown to be effective</span><span>Public policy improved</span>
+  </div>
+  <p class="success-close">The goal isn't more outrage. The goal is better public decisions because reliable evidence exists.</p>
+</section>
+
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div class="footer-nav-group">
+      <div class="footer-brand">
+        <span class="brand-name">OPENWORKS PH</span>
+        <p class="footer-tagline">Public infrastructure, permanently documented.</p>
+        <p class="footer-attribution">Created by Kay Vitug · 2026<br>An original Friday Sandbox project</p>
+      </div>
+      <div class="footer-col"><h5>Platform</h5>
+        <a onclick="goToSection('methodology')">Methodology</a>
+        <a onclick="goToSection('howitworks')">Verification Standards</a>
+        <a class="proto-link" title="Prototype only — not yet connected" onclick="showToast('Prototype only — not yet connected.')">Corrections</a>
+        <a onclick="goToSection('opendata')">Open Data</a>
+        <a class="proto-link" title="Prototype only — not yet connected" onclick="showToast('Prototype only — not yet connected.')">Attribution &amp; Licence</a>
+      </div>
+      <div class="footer-col"><h5>More</h5>
+        <a class="proto-link" title="Prototype only — not yet connected" onclick="showToast('Prototype only — not yet connected.')">Source Code</a>
+        <a onclick="goToSection('adopt')">Adoption Guide</a>
+        <a class="proto-link" title="Prototype only — not yet connected" onclick="showToast('Prototype only — not yet connected.')">Privacy</a>
+        <a class="proto-link" title="Prototype only — not yet connected" onclick="showToast('Prototype only — not yet connected.')">Contact</a>
+      </div>
+    </div>
+    <button class="footer-top" onclick="goToSection('top')">
+      <span>Back to top</span>
+      <span class="footer-top-arrow">↑</span>
+    </button>
+  </div>
+  <div class="wrap footer-disclaimer">
+    <p class="disclaimer-full">OpenWorks PH is a pilot research project based on publicly available evidence. Relationships between projects are not assumed unless supported by evidence. No contractor, implementing office, government official or individual is accused of wrongdoing. Overlapping contracts, repeated work, later repairs or subsequent flooding are never automatically inferred as duplicate payment, defective construction, unnecessary rehabilitation, corruption, fraud, negligence or causation.</p>
+    <p>This is a front-end prototype — all figures, names and records shown are illustrative unless a source citation is present. Where evidence does not establish an answer, this platform says so: we do not know yet.</p>
+    <p>Originally created by Kay Vitug, 2026. OpenWorks PH is intended as a methodology and reference implementation, not a permanent central operator — independently maintained adaptations are the responsibility of their respective maintainers and do not imply endorsement by the original creator.</p>
+  </div>
+</footer>
+
+
+<div class="modal-overlay" id="contributeOverlay" onclick="if(event.target===this) closeModal('contributeOverlay')">
+  <div class="modal" style="max-width:600px;">
+    <button class="modal-close" onclick="closeModal('contributeOverlay')" aria-label="Close">✕</button>
+    <div class="modal-inner">
+      <div class="eyebrow">Contribution Workflow</div>
+      <h2 style="font-size:22px; margin-top:8px;">Help document this record.</h2>
+      <p style="color:var(--ink-soft); font-size:13.5px; margin-top:10px;">You do not need to decide whether anything is wrong. Document what you can observe or provide.</p>
+      <p id="contributeTarget" style="font-family:var(--mono); font-size:12px; color:var(--ink-faint); margin-top:8px;"></p>
+      <form class="form-grid" onsubmit="return submitEvidence(event)">
+        <div class="field"><label>Submission type</label><select required>
+          <option value="">Select type…</option>
+          <option>Missing project</option><option>Official document</option><option>Correction</option><option>Contract record</option>
+          <option>Photograph</option><option>Geotagged evidence</option><option>Engineering document</option><option>Maintenance information</option>
+          <option>Government response</option><option>Contractor response</option><option>Repair evidence</option><option>Outcome evidence</option>
+        </select></div>
+        <div class="field"><label>Date observed / document date</label><input type="date"></div>
+        <div class="field"><label>Location or contract ID</label><input type="text" placeholder="e.g. Tabacuhan, or contract 21CM0013"></div>
+        <div class="field"><label>Description</label><textarea placeholder="Describe what you observed or are providing, factually and without interpretation." required></textarea></div>
+        <div class="field"><label>Source URL <span class="hint">(optional)</span></label><input type="text" placeholder="https://"></div>
+        <div class="field"><label>Upload <span class="hint">(optional in this prototype)</span></label><input type="file"></div>
+        <label class="checkline"><input type="checkbox" required> I confirm that this submission is factual to the best of my knowledge.</label>
+        <button class="btn btn-primary" type="submit" style="justify-content:center;">Submit for Review</button>
+        <div class="workflow-strip"><span class="step">Submitted</span><span class="arrow">→</span><span class="step">Source check</span><span class="arrow">→</span><span class="step">Evidence review</span><span class="arrow">→</span><span class="step">Relationship review</span></div>
+        <p class="form-foot-note">Submissions enter pending verification. They never automatically change the canonical record.</p>
+      </form>
+      <div class="submit-confirm" id="submitConfirm">Thank you — this is a prototype, so nothing was actually sent. In the real system this would enter the verification queue.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="correctionOverlay" onclick="if(event.target===this) closeModal('correctionOverlay')">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-close" onclick="closeModal('correctionOverlay')" aria-label="Close">✕</button>
+    <div class="modal-inner">
+      <div class="eyebrow">Request Correction</div>
+      <h2 style="font-size:21px; margin-top:8px;">Ask us to correct a record.</h2>
+      <p style="color:var(--ink-soft); font-size:13.5px; margin-top:10px;">Corrections do not erase previous records. If accepted, this becomes another documented event in the permanent history.</p>
+      <div class="correction-flow" style="margin-top:16px;"><span class="step">Original record</span><span class="arrow">→</span><span class="step">Submitted</span><span class="arrow">→</span><span class="step">Reviewed</span><span class="arrow">→</span><span class="step">Corrected</span></div>
+      <form class="form-grid" onsubmit="return submitCorrection(event)">
+        <div class="field"><label>Field you believe is incorrect</label><input type="text" placeholder="e.g. Contract amount" required></div>
+        <div class="field"><label>What should it say instead?</label><textarea required></textarea></div>
+        <div class="field"><label>Supporting source URL <span class="hint">(optional)</span></label><input type="text" placeholder="https://"></div>
+        <label class="checkline"><input type="checkbox" required> I confirm that this correction request is factual to the best of my knowledge.</label>
+        <button class="btn btn-primary" type="submit" style="justify-content:center;">Submit Correction Request</button>
+      </form>
+      <div class="submit-confirm" id="correctionConfirm">Thank you — this is a prototype, so nothing was actually sent. In the real system this would be reviewed and, if accepted, appended to the record's history.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="contractorOverlay" onclick="if(event.target===this) closeModal('contractorOverlay')"><div class="modal"><button class="modal-close" onclick="closeModal('contractorOverlay')" aria-label="Close">✕</button><div class="modal-inner" id="contractorContent"></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LIFECYCLE = ['Promised','Funded','Contracted','Built','Observed','Questioned','Responded To','Corrected / Investigated','Resolved','Outcome'];
+function renderLifecycle(containerId, currentIndex, missingSet){
+  const el = document.getElementById(containerId);
+  el.innerHTML = LIFECYCLE.map((label,i)=>{
+    let cls = '';
+    if(missingSet && missingSet.has(i)) cls = 'lc-missing';
+    else if(currentIndex===undefined){ cls=''; }
+    else if(i<currentIndex) cls='done';
+    else if(i===currentIndex) cls='current';
+    return `<div class="lc-stage ${cls}"><div class="lc-connector"></div><div class="lc-node">${i+1}</div><div class="lc-label">${label}</div></div>`;
+  }).join('');
+}
+function goToSection(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+function initNavSpy(){
+  const sections = ['record0001','record0002','explorer','howitworks'].map(id=>document.getElementById(id)).filter(Boolean);
+  const links = document.querySelectorAll('#primaryNav a[data-nav]');
+  if(!sections.length || !links.length || !('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        links.forEach(a=>a.classList.toggle('navactive', a.dataset.nav===en.target.id));
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s=>obs.observe(s));
+  const footer = document.querySelector('footer.site');
+  if(footer){
+    const footerObs = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{ if(en.isIntersecting) links.forEach(a=>a.classList.remove('navactive')); });
+    }, {threshold:0.15});
+    footerObs.observe(footer);
+  }
+}
+function toggleCountInfo(rec){
+  const el = document.getElementById('countBreakdown-'+rec);
+  const btn = document.getElementById('countInfoBtn-'+rec);
+  const show = el.classList.toggle('show');
+  if(btn) btn.setAttribute('aria-expanded', show?'true':'false');
+}
+
+/* ============================= STA. RITA RIVER — OWPH-0001 ============================= */
+const STARITA_TIMELINE = [
+  { id:'y2017', year:'2017', title:'Improvement of Sta. Rita River — Upstream', idLabel:'Project ID', idVal:'P00022340LZ-CW1',
+    location:'Sta. 0+000 to Sta. 1+851', amount:'₱46.0M', office:'DPWH Zambales 2nd DEO', status:'Official Record', statusTag:'official', category:'project', recordType:'infrastructure',
+    interpretation:'This currently appears to be a distinct upstream river-improvement allocation.',
+    knowList:['Approximately 1,851 metres identified','₱46M allocation','Sta. Rita River','Official government record'],
+    dontKnowList:['Exact contract ID','Awarded contractor','Final contract amount','Detailed completion record','Whether later projects used exactly the same stationing convention'],
+    source:{org:'DPWH', docType:'Official infrastructure programme record', level:'A', retrieved:'August 2026'} },
+  { id:'y2019a', year:'2019', title:'River Improvement — Segment A', idLabel:'UACS', idVal:'320102100878000', location:'Sta. 5+600 to Sta. 6+078', amount:'₱50.0M', status:'Official Record', statusTag:'official', category:'rehabilitation', recordType:'infrastructure',
+    source:{org:'DPWH', docType:'Official allocation record', level:'A', retrieved:'August 2026'} },
+  { id:'y2019b', year:'2019', title:'River Improvement — Segment B', idLabel:'UACS', idVal:'320102100879000', location:'Sta. 6+078 to Sta. 6+556', amount:'₱50.0M', status:'Official Record', statusTag:'official', category:'rehabilitation', badge:'RELATIONSHIP ESTABLISHED', chainageCompare:'2019', recordType:'infrastructure',
+    whyAdjacent:{a:'2019-A ends at Sta. 6+078', b:'2019-B begins at Sta. 6+078', conclusion:'Adjacent', confidence:'Established from official records'},
+    secondaryNote:'Secondary DPWH-derived project listings report both segments as completed at approximately ₱45.38M each. This secondary completion information is shown separately from the primary allocation record above.',
+    source:{org:'DPWH', docType:'Official allocation record', level:'A', retrieved:'August 2026'} },
+  { id:'y2021rb1', year:'2021', title:'Right Bank Rehabilitation', idLabel:'Contract ID', idVal:'21CM0015', location:'Sta. 8+121.00 to Sta. 8+520.60', bank:'Right', amount:'₱77.1985M', scope:'Concrete slope protection with steel sheet piles', lengthNote:'≈399.6m', status:'Official Record', statusTag:'official', category:'rehabilitation', recordType:'contract',
+    source:{org:'DPWH Zambales 2nd DEO', docType:'Procurement record', level:'A', retrieved:'August 2026'} },
+  { id:'y2021rb2', year:'2021', title:'Right Bank Rehabilitation', idLabel:'Contract ID', idVal:'21CM0016', location:'Sta. 8+520.60 to Sta. 8+920.00', bank:'Right', amount:'₱77.1965M', lengthNote:'≈399.4m', status:'Official Record', statusTag:'official', category:'rehabilitation', badge:'ADJACENT PACKAGES', relationship:'21CM0016 begins exactly where 21CM0015 ends.', recordType:'contract',
+    whyAdjacent:{a:'21CM0015 ends at Sta. 8+520.60', b:'21CM0016 begins at Sta. 8+520.60', conclusion:'Adjacent', confidence:'Established from official records'},
+    source:{org:'DPWH Zambales 2nd DEO', docType:'Procurement record', level:'A', retrieved:'August 2026'} },
+  { id:'y2021lb1', year:'2021', title:'Left Bank Rehabilitation', idLabel:'Contract ID', idVal:'21CM0013', location:'Sta. 8+186.00 to Sta. 8+593.60', bank:'Left', amount:'₱77.1976M', contractor:'Orani Construction and Supply Corp.', scope:'Concrete slope protection with steel sheet piles', cpes:'Work period 2021 · Final CPES rating ≈91.6%', status:'Official Record', statusTag:'official', category:'rehabilitation', recordType:'contract',
+    source:{org:'DPWH Zambales 2nd DEO', docType:'Contract / CPES performance record', level:'A', retrieved:'August 2026'} },
+  { id:'y2021lb2', year:'2021', title:'Left Bank Rehabilitation', idLabel:'Contract ID', idVal:'21CM00017', location:'Sta. 8+593.60 to Sta. 8+993.20', bank:'Left', amount:'₱77.1969M', status:'Official Record', statusTag:'official', category:'rehabilitation', badge:'ADJACENT PACKAGES', relationship:'21CM00017 begins exactly where 21CM0013 ends.', recordType:'contract',
+    whyAdjacent:{a:'21CM0013 ends at Sta. 8+593.60', b:'21CM00017 begins at Sta. 8+593.60', conclusion:'Adjacent', confidence:'Established from official records'},
+    source:{org:'DPWH Zambales 2nd DEO', docType:'Procurement record', level:'A', retrieved:'August 2026'} },
+  { id:'carina', year:'2024', title:'Tropical Cyclone Carina', status:'Disaster Event', statusTag:'disaster', category:'disaster', recordType:'external_event',
+    note:'A later official government request identifies damage to a Sta. Rita River revetment in the Tabacuhan section and attributes the damage to Tropical Cyclone Carina.',
+    cautionList:['Does not imply the infrastructure caused flooding','Does not imply the infrastructure failed because of defective construction','Does not imply any contractor was responsible','Does not imply the damaged structure was necessarily one of the 2021 projects'],
+    source:{org:'NDRRMC / official disaster reporting', docType:'Disaster event record', level:'A', retrieved:'August 2026'} },
+  { id:'tabacuhan', year:'2025', title:'Repair of Sta. Rita River Revetment', location:'Tabacuhan Section', amount:'₱19.895M (requested)', office:'DPWH Zambales 2nd DEO', requestDate:'26 February 2025', reason:'Damage associated with Tropical Cyclone Carina (2024)', status:'Under Processing', statusTag:'review', category:'disaster', recordType:'repair_request',
+    source:{org:'NDRRMC / NDRRMF', docType:'Request-status documentation', level:'A', retrieved:'August 2026'} }
+];
+const STARITA_RECORD_COUNT = STARITA_TIMELINE.filter(e=>e.recordType!=='external_event').length;
+const RECORD_TYPE_LABEL = { infrastructure:'INFRASTRUCTURE RECORD', contract:'CONTRACT / PROJECT RECORD', external_event:'EXTERNAL EVENT', repair_request:'REPAIR / FUNDING REQUEST', maintenance_record:'OPERATIONS / MAINTENANCE RECORD', planned_allocation:'PLANNED ALLOCATION' };
+const KAL_STATUS_PILL = { official:'pill-official', verified:'pill-verified', needed:'pill-needed', ops:'pill-ops', planned:'pill-planned', disaster:'pill-disaster', review:'pill-review' };
+
+function atlFieldsHTML(e){
+  const f = [];
+  if(e.idVal) f.push([e.idLabel, e.idVal]);
+  if(e.location) f.push(['Location', e.location]);
+  if(e.lengthNote) f.push(['Length', e.lengthNote]);
+  if(e.scope) f.push(['Scope', e.scope]);
+  if(e.amount) f.push(['Amount', e.amount]);
+  if(e.contractor) f.push(['Contractor', e.contractor]);
+  if(e.cpes) f.push(['CPES', e.cpes]);
+  if(e.office) f.push(['Implementing office', e.office]);
+  if(e.workPeriod) f.push(['Work period', e.workPeriod]);
+  if(e.purpose) f.push(['Purpose', e.purpose]);
+  if(e.sourceType) f.push(['Source type', e.sourceType]);
+  if(e.requestDate) f.push(['Request date', e.requestDate]);
+  if(e.reason) f.push(['Reason stated', e.reason]);
+  return `<div class="atl-fields">${f.map(([k,v])=>`<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>`;
+}
+function cidLink(id, label){ return `<button class="cid-link" onclick="event.stopPropagation(); openProjectDrawer('${id}')">${label} <span class="go">→</span></button>`; }
+
+/* ---- Accordion-based timeline cards (progressive disclosure) — shared by both pilot records ---- */
+function accHTML(e, rec){
+  const pillClass = KAL_STATUS_PILL[e.statusTag] || 'pill-neutral';
+  const badge = e.badge ? `<span class="pill pill-verified"><i class="pill-dot"></i>${e.badge}</span>` : '';
+  const whyLink = e.whyAdjacent ? `<button class="why-link" onclick="event.stopPropagation(); openWhyDrawer('${e.id}')">Why? →</button>` : '';
+  const rel = e.relationship ? `<div class="atl-relationship">${e.relationship}</div>` : '';
+  const note = e.note ? `<div class="atl-relationship">${e.note}</div>` : '';
+  const caution = e.cautionList ? `<div class="atl-caution"><div class="atl-relationship" style="background:transparent; border:none; padding:0;"><b>This does not imply:</b><ul>${e.cautionList.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>` : '';
+  const secondary = e.secondaryNote ? `<div class="atl-relationship">${e.secondaryNote}</div>` : '';
+  const detail = e.knowList ? `<div style="margin-top:14px;"><p style="font-size:12.5px; color:var(--ink-soft);">${e.interpretation}</p>
+      <div class="kd-grid">
+        <div class="kd-box"><h6>What we know</h6><ul>${e.knowList.map(k=>`<li>${k}</li>`).join('')}</ul></div>
+        <div class="kd-box"><h6>What we do not know yet</h6><ul>${e.dontKnowList.map(k=>`<li>${k}</li>`).join('')}</ul></div>
+      </div></div>` : '';
+  const idChip = e.idVal ? `<div style="margin-top:10px;">${cidLink(e.id, e.idVal)}</div>` : '';
+  const typeLabel = RECORD_TYPE_LABEL[e.recordType] ? `<span class="type-eyebrow type-${e.recordType}">${RECORD_TYPE_LABEL[e.recordType]}</span>` : '';
+  const evidenceCount = `<button class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="event.stopPropagation(); showRecordTab('${rec}','evidence')">Evidence (1) →</button>`;
+  return `<div class="acc-card" id="acc-${e.id}">
+    <button class="acc-head" onclick="toggleAcc('acc-${e.id}')" aria-expanded="false">
+      <div class="ttl-wrap">${typeLabel}<div><span class="yr">${e.year}</span> · <span class="ttl">${e.title}</span></div></div>
+      <span class="chev">›</span>
+    </button>
+    <div class="acc-body">
+      <div class="atl-pillrow"><span class="pill ${pillClass}"><i class="pill-dot"></i>${e.status}</span>${badge}${whyLink}</div>
+      ${idChip}${atlFieldsHTML(e)}${rel}${note}${caution}${secondary}${detail}${evidenceCount}
+    </div>
+  </div>`;
+}
+function starChainage2019(){
+  return `<div class="chainage-panel calm">
+    <h5>Chainage comparison — 2019 segments</h5>
+    <div class="cbar-row"><span class="cbar-label">2019-A</span><div class="cbar-track"><div class="cbar-fill" style="left:0%; width:47.8%; background:var(--official);"></div></div><span>5+600–6+078</span></div>
+    <div class="cbar-row"><span class="cbar-label">2019-B</span><div class="cbar-track"><div class="cbar-fill" style="left:47.8%; width:47.8%; background:var(--verified);"></div></div><span>6+078–6+556</span></div>
+    <div class="chainage-callout">Segment B begins exactly where Segment A ends. Each segment covers approximately 478 metres.</div>
+    <p style="font-size:12.5px; color:var(--ink-soft); margin-top:10px;">These records currently appear to represent two contiguous river-improvement packages rather than duplicate works.</p>
+  </div>`;
+}
+function starBankOverlap(){
+  return `<div class="chainage-panel calm">
+    <h5>Why some chainages overlap — left bank vs. right bank</h5>
+    <div class="cbar-row"><span class="cbar-label">Left · 21CM0013</span><div class="cbar-track"><div class="cbar-fill" style="left:0%; width:47.2%; background:var(--community);"></div></div><span>8+186–8+593.6</span></div>
+    <div class="cbar-row"><span class="cbar-label">Left · 21CM00017</span><div class="cbar-track"><div class="cbar-fill" style="left:47.2%; width:47.2%; background:var(--community);"></div></div><span>8+593.6–8+993.2</span></div>
+    <div class="cbar-row"><span class="cbar-label">Right · 21CM0015</span><div class="cbar-track"><div class="cbar-fill" style="left:0%; width:47.6%; background:var(--official);"></div></div><span>8+121–8+520.6</span></div>
+    <div class="cbar-row"><span class="cbar-label">Right · 21CM0016</span><div class="cbar-track"><div class="cbar-fill" style="left:47.6%; width:47.6%; background:var(--official);"></div></div><span>8+520.6–8+920</span></div>
+    <div class="chainage-callout">The left-bank and right-bank packages cover some of the same longitudinal river stations. This does not mean the projects are duplicates — infrastructure can be constructed on opposite sides of the same river section.</div>
+    <div class="establish-grid">
+      <div class="establish-box"><h6>Same chainage</h6><p>Left and right bank packages share overlapping station ranges along the river.</p></div>
+      <div class="establish-box"><h6>Same physical asset?</h6><p>No — OpenWorks distinguishes same chainage from same physical asset. These are opposite banks of the same river section.</p></div>
+    </div>
+    <p style="font-family:var(--serif); font-size:14.5px; color:var(--ink); margin-top:14px;"><b>Contract overlap alone is not evidence of duplication.</b> Reconciliation can reveal discrepancies — but it can also explain them.</p>
+  </div>`;
+}
+function starRecordGap(){
+  return `<div class="recordgap">
+    <div class="tagline">Record Gap</div>
+    <h5>Sta. 6+556 → Sta. 8+121 / 8+186</h5>
+    <p>The confirmed 2019 works end at Sta. 6+556. The confirmed 2021 rehabilitation packages begin around Sta. 8+121 / Sta. 8+186. No connecting project between these stations has yet been established in the current OpenWorks research record.</p>
+    <p style="font-family:var(--serif); font-style:italic; color:var(--ink);">Not yet found — not "does not exist."</p>
+    <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="openContributeModal('OWPH-0001 — record gap, Sta. 6+556 to 8+121')">Know of a project here? Submit evidence.</button>
+  </div>`;
+}
+function starCentralQuestionAcc(){
+  const chips = ['y2021lb1','y2021lb2','y2021rb1','y2021rb2'].map(id=>{
+    const ev = STARITA_TIMELINE.find(x=>x.id===id);
+    return `<span class="pill pill-neutral" style="cursor:pointer;" onclick="openProjectDrawer('${id}')"><i class="pill-dot"></i>${ev.idVal} · POTENTIALLY RELATED — NOT ESTABLISHED</span>`;
+  }).join(' ');
+  return `<div class="acc-card" id="acc-centralq">
+    <button class="acc-head" onclick="toggleAcc('acc-centralq')" aria-expanded="false">
+      <div class="ttl-wrap"><span class="pill pill-neutral" style="margin-right:8px;"><i class="pill-dot"></i>1 unresolved asset relationship</span><span class="ttl">What happened next?</span></div>
+      <span class="chev">›</span>
+    </button>
+    <div class="acc-body">
+      <div class="bigquestion" style="margin-top:14px;">
+        <div class="q1">The Central Unresolved Question</div>
+        <h3 style="color:#fff; font-size:17px; margin-top:8px;">Did Carina damage one of the previously funded sections?</h3>
+        <div class="ans">We do not know yet.</div>
+        <p>The official repair request identifies the damaged infrastructure as "Sta. Rita River Revetment — Tabacuhan Section." The available record does not provide a chainage.</p>
+        <div class="establish-grid" style="text-align:left; margin-top:16px;">
+          <div class="establish-box" style="background:rgba(255,255,255,0.08); color:#D6DEE6;"><h6 style="color:#fff;">Known</h6><ul><li>Tabacuhan revetment damaged</li><li>Repair requested</li><li>Carina identified in official record</li></ul></div>
+          <div class="establish-box" style="background:rgba(255,255,255,0.08); color:#D6DEE6;"><h6 style="color:#fff;">Unknown</h6><ul><li>Exact chainage</li><li>Original construction contract</li><li>Relationship to 2021 packages</li></ul></div>
+        </div>
+        <p style="margin-top:16px;"><b style="color:#fff;">Open questions:</b></p>
+        <ul>
+          <li>Was the ₱19.895M request approved?</li>
+          <li>Was a repair contract awarded?</li>
+          <li>Was the revetment repaired?</li>
+          <li>Which original structure was damaged?</li>
+          <li>What is its exact chainage?</li>
+          <li>What happened during subsequent flood events?</li>
+        </ul>
+        <div class="badge"><span class="pill pill-neutral"><i class="pill-dot"></i>ASSET RELATIONSHIP UNRESOLVED</span></div>
+      </div>
+      <div class="drawer-chips" style="margin-top:16px;">${chips}</div>
+      <div class="evidence-needed" style="margin-top:18px;">
+        <h5>Evidence needed</h5>
+        <div class="priority"><b>Highest priority:</b> Program of Works, damage assessment, location plan, as-built drawing or equivalent engineering record for the Tabacuhan repair request.</div>
+        <p>A chainage, coordinate or reference to the original structure could establish whether the Carina-damaged revetment corresponds to an earlier publicly funded project.</p>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="openContributeModal('OWPH-0001 — Tabacuhan repair, what happened next?')">Help continue the record →</button>
+          <button class="btn btn-outline" onclick="openContributeModal('OWPH-0001 — Tabacuhan repair')">Submit Evidence</button>
+        </div>
+        <p style="margin-top:12px; font-size:11.5px; color:var(--ink-faint);">Submissions enter pending verification. They never automatically change the canonical record.</p>
+      </div>
+    </div>
+  </div>`;
+}
+function renderStarAccordion(){
+  let html = '';
+  STARITA_TIMELINE.forEach(e=>{
+    html += accHTML(e, 'r1');
+    if(e.chainageCompare==='2019') html += `<div class="acc-card" id="acc-2019cmp"><button class="acc-head" onclick="toggleAcc('acc-2019cmp')" aria-expanded="false"><div class="ttl-wrap"><span class="ttl">Why are 2019-A and 2019-B considered adjacent?</span></div><span class="chev">›</span></button><div class="acc-body">${starChainage2019()}</div></div>`;
+    if(e.id==='y2021lb2') html += `<div class="acc-card" id="acc-bankoverlap"><button class="acc-head" onclick="toggleAcc('acc-bankoverlap')" aria-expanded="false"><div class="ttl-wrap"><span class="ttl">Why do some 2021 chainages overlap?</span></div><span class="chev">›</span></button><div class="acc-body">${starBankOverlap()}</div></div>
+      <div class="acc-card" id="acc-recordgap"><button class="acc-head" onclick="toggleAcc('acc-recordgap')" aria-expanded="false"><div class="ttl-wrap"><span class="ttl">Record gap — Sta. 6+556 to 8+121</span></div><span class="chev">›</span></button><div class="acc-body">${starRecordGap()}</div></div>`;
+  });
+  html += starCentralQuestionAcc();
+  document.getElementById('staRitaAccordion').innerHTML = html;
+}
+function toggleAcc(id){
+  const card = document.getElementById(id);
+  const body = card.querySelector('.acc-body');
+  const head = card.querySelector('.acc-head');
+  const isOpen = card.classList.toggle('open');
+  head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  body.style.maxHeight = isOpen ? body.scrollHeight + 'px' : '0';
+}
+function exploreUnresolved(rec, accId){
+  showRecordTab(rec, 'timeline');
+  setTimeout(()=>{
+    const card = document.getElementById(accId);
+    if(card && !card.classList.contains('open')) toggleAcc(accId);
+    if(card) card.scrollIntoView({behavior: prefersReducedMotion() ? 'auto' : 'smooth', block:'center'});
+  }, 80);
+}
+function openRecordEvent(rec, id){
+  showRecordTab(rec, 'timeline');
+  setTimeout(()=>{
+    const card = document.getElementById('acc-'+id);
+    if(card){ if(!card.classList.contains('open')) toggleAcc('acc-'+id); card.scrollIntoView({behavior: prefersReducedMotion() ? 'auto' : 'smooth', block:'center'}); }
+  }, 80);
+}
+
+/* ---- Kalaklan (OWPH-0002) accordion — same pattern as Sta. Rita ---- */
+function kalUnresolvedSummaryAcc(){
+  const items = [
+    {ids:['n5','n6'], badge:'RELATIONSHIP UNRESOLVED'},
+    {ids:['n7','n8'], badge:'SPATIAL RELATIONSHIP UNRESOLVED'},
+    {ids:['n10'], badge:'RELATIONSHIP NOT YET ESTABLISHED'}
+  ];
+  const chips = items.map(it=>it.ids.map(id=>{
+    const ev = KALAKLAN_TIMELINE.find(x=>x.id===id);
+    return `<span class="pill pill-neutral" style="cursor:pointer;" onclick="openProjectDrawer('${id}')"><i class="pill-dot"></i>${ev.idVal||ev.title} · ${it.badge}</span>`;
+  }).join(' ')).join(' ');
+  return `<div class="acc-card" id="acc-kal-unresolved">
+    <button class="acc-head" onclick="toggleAcc('acc-kal-unresolved')" aria-expanded="false">
+      <div class="ttl-wrap"><span class="pill pill-neutral" style="margin-right:8px;"><i class="pill-dot"></i>3 unresolved relationships</span><span class="ttl">Where Kalaklan River records still need reconciliation</span></div>
+      <span class="chev">›</span>
+    </button>
+    <div class="acc-body">
+      <p style="font-size:13px; color:var(--ink-soft);">Two chainage overlaps and one future allocation currently lack the documentation needed to establish their relationship to earlier records.</p>
+      <div class="drawer-chips" style="margin-top:12px;">${chips}</div>
+    </div>
+  </div>`;
+}
+function renderKalAccordion(){
+  let html = '';
+  KALAKLAN_TIMELINE.forEach(e=>{
+    html += accHTML(e, 'r2');
+    if(e.chainageCompare==='A') html += `<div class="acc-card" id="acc-kal-cmpA"><button class="acc-head" onclick="toggleAcc('acc-kal-cmpA')" aria-expanded="false"><div class="ttl-wrap"><span class="ttl">Why are 21CM0014 and 22CM0005 flagged as overlapping?</span></div><span class="chev">›</span></button><div class="acc-body">${chainagePanelA()}</div></div>`;
+    if(e.chainageCompare==='B') html += `<div class="acc-card" id="acc-kal-cmpB"><button class="acc-head" onclick="toggleAcc('acc-kal-cmpB')" aria-expanded="false"><div class="ttl-wrap"><span class="ttl">Why do 22CM0057 and 22C00039 overlap chainage?</span></div><span class="chev">›</span></button><div class="acc-body">${chainagePanelB()}</div></div>`;
+  });
+  html += kalUnresolvedSummaryAcc();
+  document.getElementById('kalAccordion').innerHTML = html;
+}
+
+/* generic relationship-graph renderer, used by both pilot records. Supports optional group nodes that expand on click. */
+const RELGRAPHS = {};
+function renderRelGraphGeneric(nodesElId, svgElId, nodes, edges){
+  RELGRAPHS[nodesElId] = RELGRAPHS[nodesElId] || { nodes, edges, svgElId, groupState:{} };
+  RELGRAPHS[nodesElId].nodes = nodes; RELGRAPHS[nodesElId].edges = edges;
+  drawRelGraph(nodesElId);
+}
+function drawRelGraph(nodesElId){
+  const g = RELGRAPHS[nodesElId];
+  const nodesEl = document.getElementById(nodesElId);
+  const gs = g.groupState;
+  const visibleNodes = g.nodes.filter(n => n.groupOf ? !gs[n.groupOf] : (n.memberOf ? !!gs[n.memberOf] : true));
+  nodesEl.innerHTML = visibleNodes.map(n=>{
+    if(n.hub) return `<div class="relnode hub" data-id="${n.id}">${n.label}</div>`;
+    if(n.groupOf) return `<div class="relnode group" data-id="${n.id}" onclick="toggleRelGroup('${nodesElId}','${n.groupOf}')" tabindex="0">${n.label}<span class="exp-ind"> +</span></div>`;
+    return `<div class="relnode" data-id="${n.id}" onclick="openProjectDrawer('${n.id}')" tabindex="0">${n.label}</div>`;
+  }).join('');
+  requestAnimationFrame(()=>drawRelLinesGeneric(nodesElId, g.svgElId, g.edges, gs, g.nodes));
+}
+function toggleRelGroup(nodesElId, groupKey){
+  const g = RELGRAPHS[nodesElId];
+  g.groupState[groupKey] = !g.groupState[groupKey];
+  drawRelGraph(nodesElId);
+}
+function drawRelLinesGeneric(nodesElId, svgElId, edges){
+  const container = document.getElementById(nodesElId).closest('.relgraph');
+  const svg = document.getElementById(svgElId);
+  const cRect = container.getBoundingClientRect();
+  svg.setAttribute('width', container.scrollWidth); svg.setAttribute('height', container.scrollHeight);
+  let paths = '';
+  edges.forEach(edge=>{
+    const elA = container.querySelector(`[data-id="${edge.a}"]`), elB = container.querySelector(`[data-id="${edge.b}"]`);
+    if(!elA || !elB) return;
+    const rA = elA.getBoundingClientRect(), rB = elB.getBoundingClientRect();
+    const x1 = rA.left - cRect.left + container.scrollLeft + rA.width/2, y1 = rA.top - cRect.top + container.scrollTop + rA.height/2;
+    const x2 = rB.left - cRect.left + container.scrollLeft + rB.width/2, y2 = rB.top - cRect.top + container.scrollTop + rB.height/2;
+    const dash = edge.dashed ? 'stroke-dasharray="5,4"' : '';
+    paths += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8A93A0" stroke-width="1.6" ${dash}/>`;
+  });
+  svg.innerHTML = paths;
+}
+const STAR_REL_NODES = [
+  {id:'river', label:'STA. RITA RIVER', hub:true}, {id:'y2017', label:'2017 Improvement'},
+  {id:'y2019a', label:'2019 Works A'}, {id:'y2019b', label:'2019 Works B'},
+  {id:'g2021', label:'2021 Rehabilitation', groupOf:'2021'},
+  {id:'y2021lb1', label:'LB · 21CM0013', memberOf:'2021'}, {id:'y2021lb2', label:'LB · 21CM00017', memberOf:'2021'},
+  {id:'y2021rb1', label:'RB · 21CM0015', memberOf:'2021'}, {id:'y2021rb2', label:'RB · 21CM0016', memberOf:'2021'},
+  {id:'carina', label:'2024 Carina'}, {id:'tabacuhan', label:'2025 Repair Request'}
+];
+const STAR_REL_EDGES = [
+  {a:'river', b:'y2017', dashed:false}, {a:'river', b:'y2019a', dashed:false}, {a:'river', b:'y2019b', dashed:false},
+  {a:'river', b:'g2021', dashed:false},
+  {a:'river', b:'y2021lb1', dashed:false}, {a:'river', b:'y2021lb2', dashed:false}, {a:'river', b:'y2021rb1', dashed:false}, {a:'river', b:'y2021rb2', dashed:false},
+  {a:'river', b:'carina', dashed:false}, {a:'river', b:'tabacuhan', dashed:false},
+  {a:'y2019a', b:'y2019b', dashed:false},
+  {a:'y2021lb1', b:'y2021lb2', dashed:false}, {a:'y2021rb1', b:'y2021rb2', dashed:false}, {a:'y2021lb1', b:'y2021rb1', dashed:false},
+  {a:'carina', b:'tabacuhan', dashed:false},
+  {a:'tabacuhan', b:'g2021', dashed:true},
+  {a:'tabacuhan', b:'y2021lb1', dashed:true}, {a:'tabacuhan', b:'y2021lb2', dashed:true}, {a:'tabacuhan', b:'y2021rb1', dashed:true}, {a:'tabacuhan', b:'y2021rb2', dashed:true}
+];
+
+function starLineageRows(){
+  return STARITA_TIMELINE.map(e=>{
+    const s = e.source;
+    return `<tr><td class="event">${e.year} · ${e.title}</td><td>${s.org}</td><td>${s.docType}</td>
+      <td><a onclick="showToast('Prototype only — original source link not connected.')">View source</a></td>
+      <td>${s.retrieved}</td><td>Archived</td><td><span class="pill pill-neutral">Level ${s.level}</span></td></tr>`;
+  }).join('');
+}
+function renderStarLineage(){
+  document.getElementById('srLineageTable').innerHTML = `<thead><tr><th>Event</th><th>Source organization</th><th>Document type</th><th>Source URL</th><th>Date retrieved</th><th>Archived copy</th><th>Evidence level</th></tr></thead><tbody>${starLineageRows()}</tbody>`;
+}
+const STAR_VERSIONS = [
+  {date:'2026-08-30', text:'OWPH-0001 created from official DPWH, DBM and NDRRMC records.'},
+  {date:'2026-08-30', text:'2019 Sta. Rita segments reconciled as adjacent project packages.'},
+  {date:'2026-08-30', text:'2021 left-bank rehabilitation packages reconciled as contiguous.'},
+  {date:'2026-08-30', text:'2021 right-bank rehabilitation packages reconciled as contiguous.'},
+  {date:'2026-08-30', text:'Tabacuhan / Carina repair relationship marked unresolved because available repair documentation does not provide chainage.'}
+];
+function renderStarVersions(){
+  document.getElementById('srVersions').innerHTML = STAR_VERSIONS.map(v=>`
+    <div class="ledger-entry"><div class="ledger-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="#56606D" stroke-width="2.4"><rect x="5" y="10" width="14" height="9" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><div class="ledger-date">${v.date}</div><div class="ledger-body">${v.text}</div></div>`).join('')
+    + `<div class="ledger-locked"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="10" width="14" height="9" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Corrections do not erase history. They become part of it.</div>`;
+}
+
+/* ============================= KALAKLAN RIVER — OWPH-0002 (preserved) ============================= */
+const KALAKLAN_TIMELINE = [
+  { id:'n1', year:'2017', title:'Kalaklan River Improvement Allocation', idLabel:'Project ID', idVal:'P00022339LZ-CW1', location:'Sta. 0+000 to Sta. 1+328', amount:'₱46.0M', office:'DPWH Zambales 2nd DEO', status:'Official planning/allocation record', statusTag:'official', category:'project', recordType:'infrastructure', relationship:'Exact contract-level match still unresolved.', source:{org:'DPWH / DBM', docType:'Government allocation record', level:'A', retrieved:'August 2026'} },
+  { id:'n2', year:'2017', title:'Kalaklan River Drainage Outfall Improvement', location:'East and West Bajac-bajac section', amount:'₱23.005M', contractor:'Sto. Cristo Construction and Trading', office:'DPWH Zambales 2nd DEO', workPeriod:'May–October 2017', status:'Official DPWH performance record', statusTag:'official', category:'project', recordType:'infrastructure', relationship:'Relationship not yet established.', relationshipNote:'This may relate to the wider 2017 Kalaklan allocation, but available records do not yet prove that they are the same funded package.', source:{org:'DPWH Zambales 2nd DEO', docType:'Performance / accomplishment record', level:'A', retrieved:'August 2026'} },
+  { id:'n3', year:'2018–2019', title:'Construction / Extension of Jetty — Kalaklan Mouth', amount:'₱46.733M', contractor:'JAMJLE Properties (Subic) and Development Corporation', office:'DPWH Zambales 2nd DEO', status:'Completed', statusTag:'verified', category:'project', recordType:'infrastructure', relationship:'Distinct intervention at the river mouth.', source:{org:'DPWH Zambales 2nd DEO', docType:'Contract completion record', level:'A', retrieved:'August 2026'} },
+  { id:'n4', year:'2020', title:'Rehabilitation of Kalaklan River — Downstream', idLabel:'Contract ID', idVal:'20CM0018', amount:'₱49.0M', contractor:'JAMJLE Properties (Subic) and Development Corporation', status:'Completed', statusTag:'verified', category:'rehabilitation', recordType:'contract', relationship:'Distinct downstream rehabilitation.', relationshipNote:'Exact chainage and relationship to the earlier jetty/outfall works are not yet established.', source:{org:'DPWH Zambales 2nd DEO', docType:'Contract completion record', level:'A', retrieved:'August 2026'} },
+  { id:'n5', year:'2021', title:'Rehabilitation of Kalaklan River', idLabel:'Contract ID', idVal:'21CM0014', location:'Sta. 0+304.00 to Sta. 0+703.60', amount:'₱78.40M', office:'DPWH Zambales 2nd DEO', status:'Official procurement record', statusTag:'official', category:'rehabilitation', recordType:'contract', source:{org:'DPWH Zambales 2nd DEO', docType:'Procurement record', level:'A', retrieved:'August 2026'} },
+  { id:'n6', year:'2022', title:'Rehabilitation of Kalaklan River', idLabel:'Contract ID', idVal:'22CM0005', location:'Sta. 0+304 to Sta. 0+788', amount:'₱77.20M', office:'DPWH Zambales 2nd DEO', status:'Verification Needed', statusTag:'needed', highlight:true, category:'unresolved', badge:'RELATIONSHIP UNRESOLVED', recordType:'contract', source:{org:'DPWH Zambales 2nd DEO', docType:'Procurement record', level:'A', retrieved:'August 2026'}, chainageCompare:'A' },
+  { id:'n7', year:'2022', title:'Construction of Flood Mitigation and Drainage Structure', idLabel:'Contract ID', idVal:'22CM0057', location:'Sta. 2+670 to Sta. 2+920', amount:'≈₱48.25M', contractor:'GCLT Construction Incorporated', office:'DPWH Zambales 2nd DEO', status:'Official contract / performance record', statusTag:'official', category:'project', recordType:'contract', source:{org:'DPWH Zambales 2nd DEO', docType:'Contract / performance record', level:'A', retrieved:'August 2026'} },
+  { id:'n8', year:'2022', title:'Rehabilitation of Kalaklan River', idLabel:'Contract ID', idVal:'22C00039', location:'Sta. 2+720 to Sta. 3+045', amount:'₱77.2M', office:'DPWH Region III', status:'Verification Needed', statusTag:'needed', highlight:true, category:'unresolved', badge:'SPATIAL RELATIONSHIP UNRESOLVED', recordType:'contract', source:{org:'DPWH Region III', docType:'Approved procurement record', level:'A', retrieved:'August 2026'}, chainageCompare:'B' },
+  { id:'n9', year:'2023', title:'Dredging Operations Support', idLabel:'Procurement ID', idVal:'23GC014', purpose:'Preventive maintenance parts and supplies for a DPWH multi-purpose amphibious dredge stationed at Kalaklan River.', amount:'≈₱1.456M', office:'DPWH Region III', status:'Operations / Maintenance', statusTag:'ops', category:'maintenance', recordType:'maintenance_record', source:{org:'DPWH Region III', docType:'Procurement record', level:'A', retrieved:'August 2026'} },
+  { id:'n10', year:'2026', title:'Rehabilitation of Kalaklan River Control Structure', amount:'₱117.5M', sourceType:'Government expenditure/budget program', office:'DPWH Region III', status:'Planned / Allocated', statusTag:'planned', category:'unresolved', recordType:'planned_allocation', badge:'RELATIONSHIP NOT YET ESTABLISHED', relationshipNote:'What existing structure will this rehabilitation apply to?', source:{org:'DBM / DPWH Region III', docType:'Budget program record', level:'A', retrieved:'August 2026'} }
+];
+function kalFieldsHTML(e){
+  const f = [];
+  if(e.idVal) f.push([e.idLabel, e.idVal]);
+  if(e.location) f.push(['Location', e.location]);
+  if(e.amount) f.push(['Amount', e.amount]);
+  if(e.contractor) f.push(['Contractor', e.contractor]);
+  if(e.office) f.push(['Implementing office', e.office]);
+  if(e.workPeriod) f.push(['Work period', e.workPeriod]);
+  if(e.purpose) f.push(['Purpose', e.purpose]);
+  if(e.sourceType) f.push(['Source type', e.sourceType]);
+  return `<div class="atl-fields">${f.map(([k,v])=>`<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>`;
+}
+function chainageBarsHTML(bars, maxSpan){
+  return bars.map(b=>{ const left=(b.start/maxSpan*100).toFixed(1), width=((b.end-b.start)/maxSpan*100).toFixed(1);
+    return `<div class="cbar-row"><span class="cbar-label">${b.label}</span><div class="cbar-track"><div class="cbar-fill" style="left:${left}%; width:${width}%; background:var(--needed);"></div></div><span>${b.startText}–${b.endText}</span></div>`; }).join('');
+}
+function chainagePanelA(){
+  return `<div class="chainage-panel"><h5>Chainage comparison — 2021 vs 2022</h5>
+    <div class="chainage-bars">${chainageBarsHTML([{label:'2021 · 21CM0014', start:304, end:703.6, startText:'0+304', endText:'0+703.60'},{label:'2022 · 22CM0005', start:304, end:788, startText:'0+304', endText:'0+788'}], 850)}</div>
+    <div class="chainage-callout">Same starting chainage. Similar scope. The later project extends approximately 84.4 metres farther.</div>
+    <div class="establish-grid"><div class="establish-box"><h6>What we can establish</h6><p>Official records show highly overlapping chainage and similar intervention descriptions in consecutive fiscal years.</p></div>
+    <div class="establish-box"><h6>What we cannot establish yet</h6><p>Whether the 2022 work was an extension, continuation work, a separate structural component, replacement or repair, a rebid, repeat rehabilitation, or another legitimate scope.</p></div></div>
+    <div class="docs-needed"><span class="k">Documents needed</span><ul><li>Program of Works</li><li>Detailed Engineering Design</li><li>As-built plans</li><li>Notice to Proceed</li><li>Completion records</li><li>Variation orders</li><li>Inspection reports</li><li>Payment/disbursement records</li></ul></div>
+    <div class="atl-pillrow" style="margin-top:14px;"><span class="pill pill-neutral"><i class="pill-dot"></i>RELATIONSHIP UNRESOLVED</span></div></div>`;
+}
+function chainagePanelB(){
+  return `<div class="chainage-panel"><h5>Chainage comparison — two 2022 packages</h5>
+    <div class="chainage-bars">${chainageBarsHTML([{label:'22CM0057', start:2670, end:2920, startText:'2+670', endText:'2+920'},{label:'22C00039', start:2720, end:3045, startText:'2+720', endText:'3+045'}], 3200)}</div>
+    <div class="chainage-callout">Approximately 200 metres of chainage overlap.</div>
+    <p style="font-size:12.5px; color:var(--ink-soft); margin-top:10px;">Different contract IDs. Different implementing offices. Different stated project descriptions. OpenWorks does not classify these as duplicates.</p>
+    <div class="question-box">Question for verification: what physical works did each contract construct between Sta. 2+720 and Sta. 2+920?</div>
+    <div class="atl-pillrow" style="margin-top:14px;"><span class="pill pill-neutral"><i class="pill-dot"></i>SPATIAL RELATIONSHIP UNRESOLVED</span></div></div>`;
+}
+function renderAssetTimeline(){
+  const html = KALAKLAN_TIMELINE.map(e=>{
+    const pillClass = KAL_STATUS_PILL[e.statusTag] || 'pill-neutral';
+    const badge = e.badge ? `<span class="pill pill-neutral"><i class="pill-dot"></i>${e.badge}</span>` : '';
+    const rel = (e.relationship || e.relationshipNote) ? `<div class="atl-relationship">${e.relationship ? e.relationship+' ' : ''}${e.relationshipNote || ''}</div>` : '';
+    let out = `<div class="atl-item" id="atl-${e.id}"><div class="atl-year">${e.year}</div><div class="atl-dot"></div>
+      <div class="atl-card ${e.highlight?'highlight':''}"><h4>${e.title}</h4><div class="atl-pillrow"><span class="pill ${pillClass}"><i class="pill-dot"></i>${e.status}</span>${badge}</div>${kalFieldsHTML(e)}${rel}</div></div>`;
+    if(e.chainageCompare==='A') out += `<div class="atl-item" style="margin-left:0;">${chainagePanelA()}</div>`;
+    if(e.chainageCompare==='B') out += `<div class="atl-item" style="margin-left:0;">${chainagePanelB()}</div>`;
+    return out;
+  }).join('');
+  document.getElementById('assetTimeline').innerHTML = `<div class="atimeline">${html}</div>`;
+}
+const REL_EDGES = [
+  {a:'n1', b:'n2', dashed:true}, {a:'n3', b:'n4', dashed:true}, {a:'n5', b:'n6', dashed:true}, {a:'n7', b:'n8', dashed:true},
+  {a:'n9', b:'n6', dashed:false}, {a:'n10', b:'n8', dashed:true}
+];
+function renderKalLineage(){
+  const rows = KALAKLAN_TIMELINE.map(e=>{ const s=e.source; return `<tr><td class="event">${e.year} · ${e.title}</td><td>${s.org}</td><td>${s.docType}</td><td><a onclick="showToast('Prototype only — original source link not connected.')">View source</a></td><td>${s.retrieved}</td><td>Archived</td><td><span class="pill pill-neutral">Level ${s.level}</span></td></tr>`; }).join('');
+  document.getElementById('lineageTable').innerHTML = `<thead><tr><th>Event</th><th>Source organization</th><th>Document type</th><th>Source URL</th><th>Date retrieved</th><th>Archived copy</th><th>Evidence level</th></tr></thead><tbody>${rows}</tbody>`;
+}
+const R1_VERSIONS = [
+  {date:'2026-08-30', text:'Record created from official DPWH and DBM sources.'},
+  {date:'2026-08-30', text:'Added FY2022 contract 22CM0005.'},
+  {date:'2026-08-30', text:'Relationship flag added between 21CM0014 and 22CM0005 due to matching start chainage.'},
+  {date:'2026-08-30', text:'Spatial overlap flag added between 22CM0057 and 22C00039.'}
+];
+function renderR1Versions(){
+  document.getElementById('r1Versions').innerHTML = R1_VERSIONS.map(v=>`<div class="ledger-entry"><div class="ledger-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="#56606D" stroke-width="2.4"><rect x="5" y="10" width="14" height="9" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><div class="ledger-date">${v.date}</div><div class="ledger-body">${v.text}</div></div>`).join('') + `<div class="ledger-locked"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="10" width="14" height="9" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Corrections do not erase history. They become part of it.</div>`;
+}
+
+/* ============================= INTERACTION LAYER: tabs, drawer, chainage, animation ============================= */
+function prefersReducedMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+function showRecordTab(rec, name){
+  document.querySelectorAll('#'+rec+'Tabs .r1-tab').forEach(t=>{ const on = t.dataset.tab===name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on?'true':'false'); });
+  document.querySelectorAll('.r1-panel[data-record="'+rec+'"]').forEach(p=>p.classList.toggle('active', p.dataset.panel===name));
+  if(name==='timeline'){
+    if(rec==='r1'){ playSigLineGeneric('sigLineFill','sigNodes','_sigPlayedR1'); if(RELGRAPHS['srRelnodes']) requestAnimationFrame(()=>drawRelGraph('srRelnodes')); }
+    else { playSigLineGeneric('sigLineFillKal','sigNodesKal','_sigPlayedR2'); if(RELGRAPHS['relnodes']) requestAnimationFrame(()=>drawRelGraph('relnodes')); }
+  }
+  if(name==='chainage'){
+    if(rec==='r1') playChainageIn('chainageView','_chainagePlayedR1');
+    else playChainageIn('kalChainageView','_chainagePlayedR2');
+  }
+}
+function playSigLineGeneric(fillId, nodesContainerId, flagKey){
+  if(window[flagKey]) return; window[flagKey] = true;
+  const fill = document.getElementById(fillId);
+  const nodes = document.querySelectorAll('#'+nodesContainerId+' .sig-node');
+  if(prefersReducedMotion()){ fill.style.width='100%'; nodes.forEach(n=>n.classList.add('show')); return; }
+  requestAnimationFrame(()=>{ fill.style.width='100%'; });
+  nodes.forEach((n,i)=>setTimeout(()=>n.classList.add('show'), 150 + i*180));
+}
+function renderSigLine(){
+  const labels = ['Improvement','River works','Rehabilitation','Carina','Repair request'];
+  const nodesHTML = ['2017','2019','2021','2024','2025'].map((y,i)=>`<div class="sig-node"><div class="y">${y}</div><div class="t">${labels[i]}</div></div>`).join('')
+    + `<div class="sig-node final"><div class="y">?</div><div class="t">What happened next?</div></div>`;
+  document.getElementById('sigNodes').innerHTML = nodesHTML;
+}
+function renderSigLineKal(){
+  const labels = ['Allocation','Rehabilitation','Verification needed','Maintenance','Planned'];
+  const nodesHTML = ['2017','2020','2021','2023','2026'].map((y,i)=>`<div class="sig-node"><div class="y">${y}</div><div class="t">${labels[i]}</div></div>`).join('')
+    + `<div class="sig-node final"><div class="y">?</div><div class="t">What happened next?</div></div>`;
+  document.getElementById('sigNodesKal').innerHTML = nodesHTML;
+}
+
+/* ---- drawer ---- */
+function ensureDrawer(){
+  if(document.getElementById('genericDrawerOverlay')) return;
+  const ov = document.createElement('div'); ov.className='drawer-overlay'; ov.id='genericDrawerOverlay'; ov.onclick=closeDrawer;
+  const dr = document.createElement('div'); dr.className='drawer'; dr.id='genericDrawer';
+  dr.innerHTML = `<button class="drawer-close" onclick="closeDrawer()" aria-label="Close">✕</button><div class="drawer-inner" id="genericDrawerInner"></div>`;
+  document.body.appendChild(ov); document.body.appendChild(dr);
+}
+function openDrawer(html){
+  ensureDrawer();
+  document.getElementById('genericDrawerInner').innerHTML = html;
+  document.getElementById('genericDrawerOverlay').classList.add('open');
+  document.getElementById('genericDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer(){
+  const ov = document.getElementById('genericDrawerOverlay'), dr = document.getElementById('genericDrawer');
+  if(ov) ov.classList.remove('open'); if(dr) dr.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDrawer(); });
+
+function findRecord(id){ return STARITA_TIMELINE.find(x=>x.id===id) || KALAKLAN_TIMELINE.find(x=>x.id===id); }
+function relatedFor(id){
+  const out = [];
+  STAR_REL_EDGES.forEach(ed=>{ if(ed.a===id && ed.b!=='river') out.push({id:ed.b, dashed:ed.dashed}); if(ed.b===id && ed.a!=='river') out.push({id:ed.a, dashed:ed.dashed}); });
+  REL_EDGES.forEach(ed=>{ if(ed.a===id) out.push({id:ed.b, dashed:ed.dashed}); if(ed.b===id) out.push({id:ed.a, dashed:ed.dashed}); });
+  return out.filter(r=>findRecord(r.id));
+}
+function openWhyDrawer(id){
+  const e = findRecord(id);
+  if(!e || !e.whyAdjacent) return;
+  const w = e.whyAdjacent;
+  openDrawer(`
+    <div class="drawer-eyebrow">Reasoning behind this assessment</div>
+    <h2>Why does OpenWorks classify these as ${w.conclusion.toLowerCase()}?</h2>
+    <div class="drawer-section"><h4>Evidence 1</h4><p style="font-size:13.5px; margin-top:6px;">${w.a}</p></div>
+    <div class="drawer-section"><h4>Evidence 2</h4><p style="font-size:13.5px; margin-top:6px;">${w.b}</p></div>
+    <div class="drawer-section"><h4>Assessment</h4><p style="font-size:13.5px; margin-top:6px; font-weight:600;">${w.conclusion}</p></div>
+    <div class="drawer-section"><h4>Confidence</h4><p style="font-size:13.5px; margin-top:6px;">${w.confidence}</p></div>
+    <div class="drawer-actions"><button class="btn btn-outline btn-sm" onclick="closeDrawer(); openProjectDrawer('${id}')">View full record</button></div>
+  `);
+}
+function openProjectDrawer(id){
+  const e = findRecord(id);
+  if(!e) return;
+  const isStar = STARITA_TIMELINE.includes(e);
+  const related = relatedFor(id);
+  const relatedHTML = related.length ? related.map(r=>{
+    const rec = findRecord(r.id);
+    return cidLink(r.id, (rec.idVal||rec.title)) + `<span style="font-family:var(--mono); font-size:10px; color:var(--ink-faint); margin-left:4px;">${r.dashed?'(unresolved)':'(related)'}</span>`;
+  }).join('<br>') : '<span style="color:var(--ink-faint); font-size:12.5px;">None documented yet.</span>';
+  const outstanding = e.dontKnowList ? e.dontKnowList.map(k=>`<li>${k}</li>`).join('') : (e.badge ? `<li>${e.badge.charAt(0)+e.badge.slice(1).toLowerCase()}</li>` : '<li>None recorded.</li>');
+  const fields = [];
+  if(e.idVal) fields.push([e.idLabel||'ID', e.idVal]);
+  fields.push(['Year', e.year]);
+  if(e.location) fields.push(['Location', e.location]);
+  if(e.bank) fields.push(['Bank', e.bank]);
+  if(e.amount) fields.push(['Amount', e.amount]);
+  if(e.contractor) fields.push(['Contractor', e.contractor]);
+  if(e.scope) fields.push(['Scope', e.scope]);
+  if(e.cpes) fields.push(['CPES', e.cpes]);
+  if(e.office) fields.push(['Implementing office', e.office]);
+  fields.push(['Evidence level', 'Level ' + e.source.level]);
+  fields.push(['Status', e.status]);
+  openDrawer(`
+    <div class="drawer-eyebrow">${isStar ? 'OWPH-0001 · Sta. Rita River' : 'OWPH-0002 · Kalaklan River'}</div>
+    <h2>${e.title}</h2>
+    ${fields.map(([k,v])=>`<div class="drawer-field"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
+    <div class="drawer-section"><h4>Related records</h4><p style="font-size:13px; margin-top:8px;">${relatedHTML}</p></div>
+    <div class="drawer-section"><h4>Outstanding questions</h4><ul style="font-size:12.5px; color:var(--ink-soft); margin-top:8px; padding-left:18px;">${outstanding}</ul></div>
+    <div class="drawer-section"><h4>Sources</h4><p style="font-size:12.5px; color:var(--ink-soft); margin-top:8px;">${e.source.org} — ${e.source.docType} (retrieved ${e.source.retrieved})</p></div>
+    <div class="drawer-actions">
+      <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — original source link not connected.')">View source</button>
+      <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — archived copy not connected.')">View archived copy</button>
+      <button class="btn btn-primary btn-sm" onclick="openContributeModal('${e.title.replace(/'/g,"\\'")}')">Have evidence on this record?</button>
+    </div>
+  `);
+}
+
+/* ---- chainage view ---- */
+function chSegHTML(label, startText, endText, startM, endM, groupMin, groupMax, color, id){
+  const w = ((endM-startM)/(groupMax-groupMin)*100).toFixed(1);
+  const left = ((startM-groupMin)/(groupMax-groupMin)*100).toFixed(1);
+  return `<button class="ch-seg" style="left:${left}%; --w:${w}%; background:${color};" onclick="openProjectDrawer('${id}')" aria-label="${label}">
+    <span class="ch-preview">${label} · ${startText}–${endText}</span></button>`;
+}
+function renderChainageView(){
+  const el = document.getElementById('chainageView');
+  el.innerHTML = `
+    <div class="ch-group">
+      <h5>2019 — River Improvement <button class="ch-info" onclick="showToast('Segment B begins exactly where Segment A ends — a contiguous package, not a duplicate.')">ⓘ why adjacent?</button></h5>
+      <div class="ch-track">
+        ${chSegHTML('2019-A · ₱50.0M', '5+600', '6+078', 5600, 6078, 5600, 6556, 'var(--official)', 'y2019a')}
+        ${chSegHTML('2019-B · ₱50.0M', '6+078', '6+556', 6078, 6556, 5600, 6556, 'var(--verified)', 'y2019b')}
+      </div>
+      <div class="ch-labels"><span>5+600</span><span>6+556</span></div>
+    </div>
+
+    <div class="ch-group">
+      <h5>2021 — Left Bank <button class="ch-info" onclick="toggleWhyOverlap()">ⓘ why do banks overlap?</button></h5>
+      <div class="ch-track">
+        ${chSegHTML('21CM0013 · Left bank · ₱77.1976M', '8+186', '8+593.60', 8186, 8593.6, 8121, 8993.2, 'var(--community)', 'y2021lb1')}
+        ${chSegHTML('21CM00017 · Left bank · ₱77.1969M', '8+593.60', '8+993.20', 8593.6, 8993.2, 8121, 8993.2, 'var(--community)', 'y2021lb2')}
+      </div>
+      <div class="ch-labels"><span>8+186</span><span>8+993.20</span></div>
+    </div>
+    <div class="ch-group">
+      <h5>2021 — Right Bank</h5>
+      <div class="ch-track">
+        ${chSegHTML('21CM0015 · Right bank · ₱77.1985M', '8+121', '8+520.60', 8121, 8520.6, 8121, 8993.2, 'var(--official)', 'y2021rb1')}
+        ${chSegHTML('21CM0016 · Right bank · ₱77.1965M', '8+520.60', '8+920.00', 8520.6, 8920, 8121, 8993.2, 'var(--official)', 'y2021rb2')}
+      </div>
+      <div class="ch-labels"><span>8+121</span><span>8+920.00</span></div>
+      <div class="ch-note" id="whyOverlapNote">Projects can occupy the same longitudinal river station while being constructed on opposite banks. Same chainage does not necessarily mean same physical asset.</div>
+    </div>
+
+    <div class="ch-group">
+      <h5>Record gap</h5>
+      <div class="ch-track ch-gap-track"></div>
+      <div class="ch-labels"><span>6+556</span><span>8+121 (approx.)</span></div>
+      <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="openContributeModal('OWPH-0001 — record gap, Sta. 6+556 to 8+121')">Know of a project here? Submit evidence.</button>
+    </div>
+  `;
+}
+function toggleWhyOverlap(){ document.getElementById('whyOverlapNote').classList.toggle('show'); }
+function toggleChainageInfo(rec){ document.getElementById('chainageExplainer-'+rec).classList.toggle('show'); }
+function renderKalChainageView(){
+  const el = document.getElementById('kalChainageView');
+  el.innerHTML = `
+    <div class="ch-group">
+      <h5>2021 vs. 2022 — Sta. 0+304 <button class="ch-info" onclick="showToast('Same starting chainage, similar scope, filed a year apart — flagged for reconciliation, not assumed duplicate.')">ⓘ why flagged?</button></h5>
+      <div class="ch-track">
+        ${chSegHTML('21CM0014 (2021) · ₱78.40M', '0+304', '0+703.60', 304, 703.6, 0, 900, 'var(--official)', 'n5')}
+      </div>
+      <div class="ch-track" style="margin-top:6px;">
+        ${chSegHTML('22CM0005 (2022) · ₱77.20M', '0+304', '0+788', 304, 788, 0, 900, 'var(--needed)', 'n6')}
+      </div>
+      <div class="ch-labels"><span>0+000</span><span>0+900</span></div>
+    </div>
+    <div class="ch-group">
+      <h5>Two 2022 packages — Sta. 2+670–3+045</h5>
+      <div class="ch-track">
+        ${chSegHTML('22CM0057 · ₱48.25M', '2+670', '2+920', 2670, 2920, 2600, 3100, 'var(--official)', 'n7')}
+      </div>
+      <div class="ch-track" style="margin-top:6px;">
+        ${chSegHTML('22C00039 · ₱77.2M', '2+720', '3+045', 2720, 3045, 2600, 3100, 'var(--needed)', 'n8')}
+      </div>
+      <div class="ch-labels"><span>2+600</span><span>3+100</span></div>
+      <div class="ch-note show">Different contract IDs, different implementing offices, different stated descriptions — OpenWorks does not classify these as duplicates. The overlap is a question for verification, not a finding.</div>
+    </div>
+  `;
+}
+function playChainageIn(containerId, flagKey){
+  if(window[flagKey]) return; window[flagKey] = true;
+  document.querySelectorAll('#'+containerId+' .ch-seg').forEach((seg,i)=>{
+    if(prefersReducedMotion()){ seg.classList.add('armed'); return; }
+    setTimeout(()=>seg.classList.add('armed'), 60*i);
+  });
+}
+
+/* ---- projects & evidence tabs (shared by both pilot records) ---- */
+function renderProjectsList(list, containerId){
+  document.getElementById(containerId).innerHTML = list.map(e=>{
+    const pillClass = KAL_STATUS_PILL[e.statusTag] || 'pill-neutral';
+    return `<div class="project-card" onclick="openProjectDrawer('${e.id}')">
+      <div><h3>${e.title}</h3><div class="cid">${e.year}${e.idVal ? ' · '+e.idVal : ''}</div></div>
+      <div class="pill-row"><span class="pill ${pillClass}"><i class="pill-dot"></i>${e.status}</span>${e.badge?`<span class="pill pill-neutral"><i class="pill-dot"></i>${e.badge}</span>`:''}</div>
+      <div class="project-kv">
+        ${e.location?`<div><span class="k">Location</span><span class="v">${e.location}</span></div>`:''}
+        ${e.amount?`<div><span class="k">Amount</span><span class="v">${e.amount}</span></div>`:''}
+        ${e.contractor?`<div><span class="k">Contractor</span><span class="v">${e.contractor}</span></div>`:''}
+        ${e.bank?`<div><span class="k">Bank</span><span class="v">${e.bank}</span></div>`:''}
+      </div>
+      <footer><span class="updated">Level ${e.source.level}</span><button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); openProjectDrawer('${e.id}')">Open record →</button></footer>
+    </div>`;
+  }).join('');
+}
+function renderEvidenceList(list, containerId, rec){
+  document.getElementById(containerId).innerHTML = list.map(e=>{
+    const s = e.source;
+    return `<div class="source-item">
+      <div class="source-item-top">
+        <div class="s-main">
+          <span class="tag tag-official">${s.docType}</span> <span class="pill pill-neutral" style="margin-left:6px;">Level ${s.level}</span>
+          <h4>${e.year} · ${e.title}</h4>
+          <div class="s-meta"><div><span class="k">Source organisation</span>${s.org}</div><div><span class="k">Date retrieved</span>${s.retrieved}</div></div>
+          <p style="font-size:12.5px; color:var(--ink-soft); margin-top:8px;"><b>Information extracted:</b> ${e.amount||''} ${e.location?('· '+e.location):''}</p>
+          <p style="font-size:12.5px; color:var(--ink-soft); margin-top:4px;"><b>OpenWorks interpretation:</b> ${e.interpretation || e.relationship || e.note || 'Documented as stated in the official record.'}</p>
+        </div>
+        <div class="archived-ok">✓ Archived</div>
+      </div>
+      <div class="drawer-actions" style="margin-top:10px;">
+        <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — original source link not connected.')">View original</button>
+        <button class="btn btn-outline btn-sm" onclick="showToast('Prototype only — archived copy not connected.')">View archived copy</button>
+        <button class="btn btn-outline btn-sm" onclick="openRecordEvent('${rec}','${e.id}')">See where used</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---- count-up + scroll reveal ---- */
+function countUp(el, target, duration){
+  if(prefersReducedMotion()){ el.textContent = target; return; }
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min(1, (now-start)/duration);
+    el.textContent = Math.round(p*target);
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+function initReveals(){
+  const els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || prefersReducedMotion()){ els.forEach(e=>e.classList.add('in')); return; }
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); } });
+  }, {threshold:0.15});
+  els.forEach(e=>obs.observe(e));
+}
+function initStatCountUp(){
+  const targets = [
+    {id:'ovCountEvents', val: STARITA_RECORD_COUNT},
+    {id:'ovCountUnresolved', val: 1},
+    {id:'r1CountNum', val: STARITA_RECORD_COUNT},
+    {id:'ovCountEventsKal', val: KALAKLAN_TIMELINE.length},
+    {id:'ovCountUnresolvedKal', val: 3},
+    {id:'r2CountNum', val: KALAKLAN_TIMELINE.length}
+  ];
+  if(!('IntersectionObserver' in window)){ targets.forEach(t=>{ const el=document.getElementById(t.id); if(el) el.textContent=t.val; }); return; }
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ const t = targets.find(x=>x.id===en.target.id); if(t){ countUp(en.target, t.val, 700); } obs.unobserve(en.target); }
+    });
+  }, {threshold:0.4});
+  targets.forEach(t=>{ const el=document.getElementById(t.id); if(el) obs.observe(el); });
+}
+function initHeroLine(){
+  const line = document.getElementById('heroLine');
+  if(!line) return;
+  setTimeout(()=>line.classList.add('show'), 250);
+}
+
+/* ============================= STATS — reconciled pilot metrics only ============================= */
+const STATS = [
+  {num:'2', label:'Pilot infrastructure records'},
+  {num:'8', label:'Sta. Rita documented lifecycle records / events'},
+  {num:'10', label:'Kalaklan documented public records / interventions'},
+  {num:'2017–2026', label:'Documented period across pilot records'}
+];
+function renderStats(){ document.getElementById('statsGrid').innerHTML = STATS.map(s=>`<div class="stat-card"><div class="num">${s.num}</div><div class="label">${s.label}</div></div>`).join(''); }
+
+/* ============================= MAP ============================= */
+const STAR_MARKERS = [
+  {id:'y2017', x:16, y:74, cat:'project'}, {id:'y2019a', x:22, y:68, cat:'rehabilitation'}, {id:'y2019b', x:26, y:62, cat:'rehabilitation'},
+  {id:'y2021lb1', x:32, y:52, cat:'rehabilitation'}, {id:'y2021lb2', x:36, y:48, cat:'rehabilitation'},
+  {id:'y2021rb1', x:30, y:56, cat:'rehabilitation'}, {id:'y2021rb2', x:34, y:52, cat:'rehabilitation'},
+  {id:'tabacuhan', x:20, y:80, cat:'disaster'}
+];
+const KAL_MARKERS = [
+  {id:'n1', x:56, y:12, cat:'project'}, {id:'n2', x:58, y:16, cat:'project'}, {id:'n3', x:54, y:8, cat:'project'},
+  {id:'n4', x:60, y:20, cat:'rehabilitation'}, {id:'n5', x:63, y:26, cat:'rehabilitation'}, {id:'n6', x:64, y:29, cat:'unresolved'},
+  {id:'n7', x:68, y:36, cat:'project'}, {id:'n8', x:69, y:38, cat:'unresolved'}, {id:'n9', x:57, y:10, cat:'maintenance'}
+];
+let mapCatState = {project:true, rehabilitation:true, maintenance:true, unresolved:true, disaster:true, flood:false};
+function renderMap(){
+  const canvas = document.getElementById('mapCanvas');
+  STAR_MARKERS.forEach(m=>{ const ev = STARITA_TIMELINE.find(x=>x.id===m.id); const el = document.createElement('button');
+    el.className = 'kmarker '+m.cat; el.style.left = m.x+'%'; el.style.top = m.y+'%'; el.title = ev ? (ev.year+' · '+ev.title) : m.id; el.dataset.cat = m.cat;
+    el.onclick = (e)=>{ e.stopPropagation(); goToSection('record0001'); openRecordEvent('r1', m.id); }; canvas.appendChild(el); });
+  KAL_MARKERS.forEach(m=>{ const ev = KALAKLAN_TIMELINE.find(x=>x.id===m.id); const el = document.createElement('button');
+    el.className = 'kmarker '+m.cat; el.style.left = m.x+'%'; el.style.top = m.y+'%'; el.title = ev ? (ev.year+' · '+ev.title) : m.id; el.dataset.cat = m.cat;
+    el.onclick = (e)=>{ e.stopPropagation(); goToSection('record0002'); openRecordEvent('r2', m.id); }; canvas.appendChild(el); });
+  applyMapCatVisibility();
+}
+function toggleMapCat(cat, btn){ mapCatState[cat] = !mapCatState[cat]; btn.classList.toggle('active', mapCatState[cat]); applyMapCatVisibility(); }
+function applyMapCatVisibility(){
+  document.querySelectorAll('.kmarker').forEach(el=>{ el.style.display = mapCatState[el.dataset.cat] ? '' : 'none'; });
+  document.getElementById('floodNote').innerHTML = mapCatState.flood ? `<div class="flood-note">No flood-event records are connected to the map yet — this layer is a placeholder for future rainfall and flood-event data.</div>` : '';
+}
+
+function handleHeaderSearch(v){
+  const q = v.trim().toLowerCase();
+  if(q.length < 2) return;
+  const hit = STARITA_TIMELINE.find(e=>e.id!=='carina' && ((e.idVal||'').toLowerCase().includes(q) || e.title.toLowerCase().includes(q)));
+  if(hit){ goToSection('record0001'); openRecordEvent('r1', hit.id); return; }
+  const hitK = KALAKLAN_TIMELINE.find(e=>(e.idVal||'').toLowerCase().includes(q) || e.title.toLowerCase().includes(q));
+  if(hitK){ goToSection('record0002'); openRecordEvent('r2', hitK.id); return; }
+  goToSection('explorer');
+}
+
+function openContractorModal(name){
+  const inStar = STARITA_TIMELINE.filter(e=>e.contractor===name);
+  const inKal = KALAKLAN_TIMELINE.filter(e=>e.contractor===name);
+  if(inStar.length===0 && inKal.length===0) return;
+  let rows = '';
+  inStar.forEach(e=>{ rows += `<div class="row"><span class="name">${e.year} — ${e.title}${e.idVal ? ' ('+e.idVal+')' : ''}</span><span class="pill pill-neutral">${e.amount||''}</span></div>`; });
+  inKal.forEach(e=>{ rows += `<div class="row"><span class="name">${e.year} — ${e.title}${e.idVal ? ' ('+e.idVal+')' : ''}</span><span class="pill pill-neutral">${e.amount||''}</span></div>`; });
+  document.getElementById('contractorContent').innerHTML = `<span class="tag tag-official">Official Record</span>
+    <div class="mock-note" style="margin-top:6px;">Contractor name, related documented projects, dates and amounts only — no risk or suspiciousness scoring.</div>
+    <h2 style="font-size:24px; margin-top:10px;">${name}</h2><p style="color:var(--ink-soft); font-size:13px; margin-top:6px;">Contractor profile — related documented public records.</p>
+    <div class="layer-item" style="margin-top:24px;"><h4>Related Documented Projects</h4><div class="contractor-list">${rows || '<div class="empty-state">No documented projects on file for this contractor in this pilot.</div>'}</div></div>
+    <div class="contractor-note">Contract volume alone is not evidence of misconduct. This profile shows documented project history and official source links only. Pattern ≠ proof.</div>`;
+  openModal('contractorOverlay');
+}
+
+function openContributeModal(target){ document.getElementById('contributeTarget').textContent = target ? ('Regarding: '+target) : 'General submission — not linked to a specific record'; document.getElementById('submitConfirm').classList.remove('show'); openModal('contributeOverlay'); }
+function submitEvidence(e){ e.preventDefault(); document.getElementById('submitConfirm').classList.add('show'); return false; }
+function openCorrectionModal(){ document.getElementById('correctionConfirm').classList.remove('show'); openModal('correctionOverlay'); }
+function submitCorrection(e){ e.preventDefault(); document.getElementById('correctionConfirm').classList.add('show'); return false; }
+function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ ['contributeOverlay','correctionOverlay','contractorOverlay'].forEach(id=>closeModal(id)); } });
+function toggleMobileNav(){ document.getElementById('mobileNav').classList.toggle('open'); }
+let toastTimer;
+function showToast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2800); }
+
+/* ============================= INIT ============================= */
+function expandHistory(rec){
+  const suffix = rec==='r2' ? 'Kal' : '';
+  document.getElementById('historyCollapsed'+suffix).style.display = 'none';
+  document.getElementById('historyIntro'+suffix).style.display = 'block';
+  document.getElementById(rec==='r2' ? 'r1Versions' : 'srVersions').style.display = 'block';
+}
+
+renderLifecycle('heroLifecycle');
+renderLifecycle('methodLifecycle', undefined, new Set([5,7]));
+renderSigLine();
+renderStarAccordion();
+renderRelGraphGeneric('srRelnodes','srRellines', STAR_REL_NODES, STAR_REL_EDGES);
+renderStarLineage();
+renderStarVersions();
+renderChainageView();
+renderProjectsList(STARITA_TIMELINE.filter(e=>e.id!=='carina'), 'staRitaProjectsList');
+renderEvidenceList(STARITA_TIMELINE, 'staRitaEvidenceList', 'r1');
+renderSigLineKal();
+renderKalAccordion();
+renderRelGraphGeneric('relnodes','rellines', KALAKLAN_TIMELINE.map(e=>({id:e.id, label:e.year+(e.idVal?'<br>'+e.idVal:(': '+e.title.slice(0,14)+'…'))})), REL_EDGES);
+renderKalLineage();
+renderR1Versions();
+renderKalChainageView();
+renderProjectsList(KALAKLAN_TIMELINE, 'kalProjectsList');
+renderEvidenceList(KALAKLAN_TIMELINE, 'kalEvidenceList', 'r2');
+renderStats();
+renderMap();
+initReveals();
+initNavSpy();
+initStatCountUp();
+initHeroLine();
+window.addEventListener('resize', ()=>{
+  requestAnimationFrame(()=>{ if(RELGRAPHS['srRelnodes']) drawRelGraph('srRelnodes'); if(RELGRAPHS['relnodes']) drawRelGraph('relnodes'); });
+});
+
+function toggleMobileSearch(force){
+  const row = document.getElementById('mobileSearchRow');
+  const btn = document.querySelector('.mobile-search-toggle');
+  if(!row) return;
+  const shouldOpen = typeof force === 'boolean' ? force : !row.classList.contains('open');
+  row.classList.toggle('open', shouldOpen);
+  if(btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+  if(shouldOpen){
+    const nav = document.getElementById('mobileNav');
+    if(nav) nav.classList.remove('open');
+    setTimeout(()=>{ const input=document.getElementById('mobileHeaderSearch'); if(input) input.focus(); }, 0);
+  }
+}
+</script>
+</body>
+</html>
